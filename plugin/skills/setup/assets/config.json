@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "kit_version": "0.1.0",
+  "project": { "name": "", "stage": "building" },
+  "approvals": {
+    "open_pr": "ask",
+    "push": "free",
+    "merge": "owner",
+    "deploy_production": "ask",
+    "deploy_patterns": [],
+    "outbound_messages": "ask",
+    "price_changes": "ask",
+    "destructive_migrations": "ask"
+  },
+  "backlog": { "type": "markdown", "ref": "docs/backlog.md" },
+  "verify": {
+    "base_url_local": "",
+    "base_url_staging": "",
+    "dev_command": "",
+    "commands": { "typecheck": "", "lint": "", "test_affected": "", "test_full": "" },
+    "full_suite": "local",
+    "repeat_guard": true,
+    "patterns": []
+  },
+  "roles": { "growth": false, "sales": false, "support": false },
+  "design": { "impeccable": false },
+  "stack": [],
+  "kit": { "repo_path": "", "github": "" }
+}

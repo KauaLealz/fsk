@@ -1,0 +1,14 @@
+{
+  "name": "fsk",
+  "owner": {
+    "name": "fsk"
+  },
+  "description": "Solo founder kit for building and running SaaS with Claude Code: roles, spec-driven flow, and guardrails against overkill.",
+  "plugins": [
+    {
+      "name": "fsk",
+      "source": "./plugin",
+      "description": "Agents, skills and hooks of the fsk kit. Run /fsk:setup in each project."
+    }
+  ]
+}

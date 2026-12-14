@@ -1,0 +1,21 @@
+{
+  "name": "fsk",
+  "displayName": "fsk",
+  "version": "0.1.0",
+  "description": "Roles, a spec-driven flow and guardrails for a solo developer building and running SaaS: little process for simple work, evidence for risky work.",
+  "author": {
+    "name": "fsk"
+  },
+  "license": "MIT",
+  "keywords": [
+    "saas",
+    "solo",
+    "spec-driven",
+    "agents"
+  ],
+  "network": {
+    "hosts": [
+      "github.com"
+    ]
+  }
+}
