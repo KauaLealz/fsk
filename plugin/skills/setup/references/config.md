@@ -27,7 +27,7 @@ Single source of the kit's settings in a project. The hooks, `scaffold.mjs` and 
 | `design.impeccable` | `true`, `false` | Whether Impeccable is installed; the `designer` agent then uses its commands. |
 | `stack` | list of text | What setup detected, e.g. `["nextjs", "postgres", "stripe"]`. |
 | `kit.repo_path` | path | Local clone of the kit. With it, the `maintainer` proposes universal changes there. |
-| `kit.github` | `owner/repo` | The kit's GitHub repo. With it, the project declares the marketplace and plugin in `.claude/settings.json` so it works in cloud sessions too. |
+| `kit.github` | `owner/repo` or empty | The kit's GitHub repo (default `KauaLealz/fsk`). With it, the project declares the marketplace and plugin in `.claude/settings.json` so it works in cloud sessions too. |
 
 ## Forcing a repeated check
 

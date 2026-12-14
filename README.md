@@ -12,25 +12,33 @@ What it optimizes for:
 
 ## Install
 
-Requirements: [Claude Code](https://code.claude.com/docs), Node.js 18+, git. For browser checks, [playwright-cli](https://github.com/microsoft/playwright-cli).
+In Claude Code (v2.1.337 or later), one command:
 
-```bash
-git clone <this repo> fsk
-cd fsk
-node install.mjs
+```
+/plugin install KauaLealz/fsk
 ```
 
-The installer registers this folder as a plugin marketplace, installs the `fsk` plugin for your user, validates it, and offers two optional extras: Anthropic's `security-guidance` plugin and `playwright-cli`.
+From your shell instead: `claude plugin install fsk --marketplace KauaLealz/fsk`.
+
+Then, in each project, run `/fsk:setup`. Setup also offers the optional extras: Anthropic's `security-guidance` plugin and `playwright-cli` for browser checks.
+
+Requirements: Node.js 18+ and git (the hooks and setup scripts run on Node).
+
+Update: `claude plugin marketplace update fsk && claude plugin update fsk@fsk`, or turn on auto-update for the `fsk` marketplace in `/plugin` → Marketplaces.
+
+Uninstall: `/plugin uninstall fsk@fsk`. Project files (`.fsk/`, `.claude/rules/fsk.md`, `specs/`) stay.
+
+### Working on the kit itself
+
+Clone the repo and run `node install.mjs` to install from your local folder instead: the plugin then loads in place, so edits apply on the next session.
 
 | Option | What it does |
 |---|---|
-| `--github owner/repo` | Install from your GitHub copy instead of the local folder |
+| `--github owner/repo` | Install from a GitHub copy instead of the local folder |
 | `--yes` | Accept the extras without asking |
 | `--no-extras` | Plugin only |
 | `--dry-run` | Print the commands, run nothing |
-| `--uninstall` | Remove the plugin and marketplace (project files stay) |
-
-Installed from the local folder, the plugin loads in place: edit the kit here and every project picks it up on the next session. Installed from GitHub, update with `claude plugin marketplace update fsk && claude plugin update fsk@fsk`.
+| `--uninstall` | Remove the plugin and marketplace |
 
 ## Set up a project
 
@@ -166,7 +174,7 @@ npm run test:network     # also installs real pinned skills from GitHub
 npm run validate         # claude plugin validate on the plugin and the marketplace
 ```
 
-To try changes in one session without installing: `claude --plugin-dir ./plugin`.
+To try changes in one session without installing: `claude --plugin-dir ./plugin`. Publishing a change: bump the version in `plugin/.claude-plugin/plugin.json` (and the marker on the first line of `rules/fsk.md` if the rules changed), commit, push.
 
 Where things live:
 

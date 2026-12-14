@@ -133,6 +133,14 @@ function which(cmd) {
   } catch { return false; }
 }
 
+function hasPlugin(id) {
+  try {
+    const home = process.env.CLAUDE_CONFIG_DIR || path.join(process.env.HOME || process.env.USERPROFILE || "", ".claude");
+    const settings = JSON.parse(fs.readFileSync(path.join(home, "settings.json"), "utf8"));
+    return Boolean(settings.enabledPlugins && settings.enabledPlugins[id]);
+  } catch { return false; }
+}
+
 const TEMPLATES = [
   ["CLAUDE.md", "CLAUDE.md"],
   ["PRODUCT.md", "PRODUCT.md"],
@@ -165,7 +173,7 @@ export function status(project) {
     scripts: det.scripts,
     rules: { kit: kitRules, project: projRules, outdated: projRules !== kitRules },
     missing,
-    tools: { playwrightCli: which("playwright-cli"), gh: which("gh") },
+    tools: { playwrightCli: which("playwright-cli"), gh: which("gh"), securityGuidance: hasPlugin("security-guidance@claude-plugins-official") },
   };
 }
 

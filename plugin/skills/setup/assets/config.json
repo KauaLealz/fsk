@@ -25,5 +25,5 @@
   "roles": { "growth": false, "sales": false, "support": false },
   "design": { "impeccable": false },
   "stack": [],
-  "kit": { "repo_path": "", "github": "" }
+  "kit": { "repo_path": "", "github": "KauaLealz/fsk" }
 }

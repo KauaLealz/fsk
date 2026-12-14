@@ -31,7 +31,7 @@ Ask only what varies per project, each with the recommended answer, so the owner
 3. Full test suite: once locally before review (recommended), or CI only.
 4. Business roles to turn on now: growth, sales, support (recommended: none until launch, or the ones the owner already does).
 5. Impeccable for design (recommended if the product's UI is a differentiator).
-6. The kit's GitHub repo `owner/repo`, if published (lets cloud sessions load the kit).
+6. Declare the kit in the project's `.claude/settings.json` (recommended), so collaborators and cloud sessions get it too. `kit.github` defaults to `KauaLealz/fsk`.
 
 Don't ask what the status already shows (stack, commands, URLs found in `package.json`, `.env.example` or the README).
 
@@ -64,6 +64,7 @@ Run `vendor.mjs --list`. Propose, in one message, only the groups that match the
 - `security` only before a launch or on demand.
 
 With the ok, run `vendor.mjs --install <groups>`. Then the installers the status flagged as missing, each only with the owner's ok:
+- Security review of Claude's own edits (once per machine, recommended): `claude plugin install security-guidance@claude-plugins-official --scope user`. Skip if `tools.securityGuidance` is already true.
 - Browser checks: if `playwright-cli` is installed, `playwright-cli install --skills`; if not, tell the owner to run `npm install -g @playwright/cli@latest` once.
 - Impeccable (if chosen): the owner runs `npx impeccable install` in their terminal (interactive; accept the design hook), then set `design.impeccable: true`.
 - Support role: `claude plugin marketplace add anthropics/knowledge-work-plugins --scope project`, then `claude plugin install customer-support@knowledge-work-plugins --scope project`.
