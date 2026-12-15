@@ -1,14 +1,15 @@
 {
   "name": "fsk",
   "owner": {
-    "name": "fsk"
+    "name": "Kauã Leal",
+    "url": "https://github.com/KauaLealz"
   },
-  "description": "Solo founder kit for building and running SaaS with Claude Code: roles, spec-driven flow, and guardrails against overkill.",
+  "description": "fsk: technology-agnostic engineering kit for Claude Code. Role agents with attached skills, spec-driven flow, proof in the browser, project knowledge that learns.",
   "plugins": [
     {
       "name": "fsk",
       "source": "./plugin",
-      "description": "Agents, skills and hooks of the fsk kit. Run /fsk:setup in each project."
+      "description": "7 engineering agents and 13 behavior skills. Run /fsk:project-setup once per project."
     }
   ]
 }

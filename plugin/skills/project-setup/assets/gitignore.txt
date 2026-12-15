@@ -1,0 +1,5 @@
+# fsk: personal files stay out of git
+*.local.md
+*.local.json
+.claude/settings.local.json
+.worktrees/

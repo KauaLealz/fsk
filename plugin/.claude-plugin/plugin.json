@@ -1,21 +1,14 @@
 {
   "name": "fsk",
   "displayName": "fsk",
-  "version": "0.1.0",
-  "description": "Roles, a spec-driven flow and guardrails for a solo developer building and running SaaS: little process for simple work, evidence for risky work.",
+  "version": "0.2.0",
+  "description": "Technology-agnostic engineering kit: role agents with attached skills, spec-driven flow, proof in the browser, and a project knowledge base that learns. Behavior lives in the kit; technique lives in each project.",
   "author": {
-    "name": "fsk"
+    "name": "Kauã Leal",
+    "url": "https://github.com/KauaLealz"
   },
+  "homepage": "https://github.com/KauaLealz/fsk",
+  "repository": "https://github.com/KauaLealz/fsk",
   "license": "MIT",
-  "keywords": [
-    "saas",
-    "solo",
-    "spec-driven",
-    "agents"
-  ],
-  "network": {
-    "hosts": [
-      "github.com"
-    ]
-  }
+  "keywords": ["engineering", "spec-driven", "agents", "web", "technology-agnostic"]
 }

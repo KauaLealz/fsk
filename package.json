@@ -1,14 +1,8 @@
 {
   "name": "fsk",
-  "version": "0.1.0",
   "private": true,
-  "description": "Solo founder kit for Claude Code: roles, spec-driven flow and guardrails for building and running SaaS.",
   "type": "module",
-  "license": "MIT",
-  "engines": { "node": ">=18" },
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
-    "test:network": "FSK_TEST_NETWORK=1 node --test tests/*.test.mjs",
-    "validate": "claude plugin validate ./plugin && claude plugin validate ."
+    "test": "node --test tests/*.test.mjs"
   }
 }
