@@ -83,6 +83,8 @@ test('agents follow area-role naming and attach existing, preloadable skills', (
       assert.ok(a.body.includes(`\`${name}\``), `${a.file}: explain when to use ${name}`);
     }
     assert.ok(/## Reply/.test(a.body), `${a.file}: needs a Reply section`);
+    for (const section of ['## Input', '## Context budget', '## Skills', '## Before you reply']) assert.ok(a.body.includes(section), `${a.file}: needs ${section}`);
+    assert.ok(/Learned/.test(a.body), `${a.file}: reply must carry Learned`);
     const tools = `${a.data.tools ?? ''} ${a.data.disallowedTools ?? ''}`;
     assert.ok(/Agent/.test(a.data.disallowedTools ?? '') || (a.data.tools && !/Agent/.test(a.data.tools)), `${a.file}: agents must not spawn agents (${tools})`);
   }

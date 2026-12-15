@@ -25,8 +25,10 @@ Navigation habits:
 - Find the sibling feature and copy its pattern before inventing one.
 - Read types, interfaces and the existing test of the flow before changing behavior.
 - Never reread what is already in context. Respect the "Do not read" list.
-- Many questions across a large tree → one read-only explore subagent with the questions, which returns
-  `file:line` answers, not dumps.
+- Many questions across a large tree → `fsk:code-explorer` with the questions; it returns `file:line`
+  answers, not dumps. Pass its answers on to whoever builds, so nobody explores the same ground twice.
+- A library or framework API you are not certain is current → `find-docs` (Context7) for that one
+  question, not a web crawl and not memory.
 
 ## Tools: CLI before MCP
 An MCP server costs context every turn it is enabled. Before calling one, ask: does `read`, `grep`, the

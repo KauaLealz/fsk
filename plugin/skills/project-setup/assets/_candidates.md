@@ -1,7 +1,8 @@
 # Rule candidates
 
 Conventions seen once. On the second occurrence `project-learning` proposes promoting it to a rule.
-Delete an entry that never repeats after a few months.
+An explicit order from the owner skips this file. `knowledge-consolidation` deletes entries older than
+~3 months that never repeated.
 
-| Seen | Convention | Evidence |
-|---|---|---|
+| First seen | Convention | Count | Evidence |
+|---|---|---|---|

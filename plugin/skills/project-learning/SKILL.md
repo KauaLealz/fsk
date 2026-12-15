@@ -1,53 +1,72 @@
 ---
 name: project-learning
-description: Turns durable lessons into living project knowledge. Use in the same turn when the user corrects you, says "always do X here", a convention or decision with a why appears, a procedure you just ran will repeat, a rule or the AGENTS.md map no longer matches the code, or a task closes and taught something. Proposes the exact diff and destination; writes only with "ok". Not for implementing or reviewing code.
+description: Turns what a task taught into living knowledge - project conventions into rules, recurring procedures into how-to skills, routing facts into AGENTS.md, the owner's personal patterns into the owner profile. Use at the end of every task that taught something (including the "Learned" items agents return), and in the same turn when the owner corrects you, says "always/never", or a rule or the map drifted from the code. Proposes one batched diff; writes only with "ok".
 user-invocable: false
 effort: medium
 ---
 
 # Project learning
 
-**Mission:** every session leaves the next one better informed and cheaper, without bloat, invented
-conventions or dead rules. Ten living rules beat a hundred loose notes. Pruning is part of the job.
-Writing guide: `references/writing-for-agents.md`.
+**Mission:** every task leaves the next one cheaper and more consistent. Capture fast, write little,
+prove it with evidence, never duplicate. Writing guide: `references/writing-for-agents.md`. Where each
+kind of knowledge lives: `../project-setup/references/project-layout.md`.
+
+## The loop
+```
+capture ──> ledger ──> promote ──> consolidate
+ (every task)  (_candidates)  (2nd occurrence    (knowledge-consolidation:
+                               or owner "always")  prune, merge, prove, index)
+```
 
 ## Protocol
-
-1. **Spot the trigger, in the same turn.** User correction · "always/never do X" · a convention seen
-   in code · a decision with a reason · a procedure that will repeat · a rule or map entry that drifted
-   · friction (you got lost, a check would have caught an error) · a task that just closed. Waiting to
-   be asked is a failure of this skill. Nothing durable → say nothing.
-2. **Pick the destination** (ask "yours or the team's?" when it is not obvious):
+1. **Capture, batched.** Collect signals during the task; process them once, at the end (or
+   immediately for a direct correction from the owner):
+   | Signal | Example |
+   |---|---|
+   | Owner correction | "No, we never return entities from controllers" |
+   | Owner standing order | "Always write commits in Portuguese here" |
+   | Convention seen in code | Every handler maps errors through `ErrorResponse` |
+   | Decision with a why | "Keep pagination server-side because tenants have 50k rows" |
+   | Procedure that will repeat | The 6 steps it took to add an endpoint |
+   | Friction | Got lost (missing pointer), repeated a search, a check would have caught an error |
+   | Drift | A rule, a `paths:` glob or the map no longer matches the code |
+   | Agent `Learned` items | Whatever subagents returned under "Learned" |
+   Nothing durable → say nothing. No ceremony.
+2. **Route each signal to one destination:**
    | Scope | Destination |
    |---|---|
-   | Team convention | `.claude/rules/<topic>.md`, with `paths:` when partial. Enters by PR |
-   | Personal, this repo | `.claude/rules/<topic>.local.md` (gitignored) |
-   | Personal, every project | `~/.claude/rules/<topic>.md` |
-   | Recurring procedure | `.claude/skills/how-to-<task>/SKILL.md` with a real template |
-   | Routing (moved file, new command, new term) | `AGENTS.md` |
-   | Enforceable by a tool | Propose the linter/CI/git-hook check instead of prose |
-   | One piece of work only | The spec's Decisions section |
-   Never promote one person's taste to a team rule, never version a personal note.
-3. **Absorb the intent, not the sentence.** Does a rule already cover it? Strengthen that one; do not
-   add a second owner. New behavior → state the principle positively, in plain words.
-4. **Demand evidence.** A rule needs 2+ real examples or an explicit statement from the owner, cites
-   them inside the file (`file:line`, PR, date) and carries `origin: <short sha>`. One example →
-   `_candidates.md`; the second occurrence promotes it.
-5. **Propose the diff, wait for "ok".** Show destination + exact text. With "ok", write. Wrong or stale
-   entries are fixed or deleted the same way.
+   | Team convention | `.claude/rules/<topic>.md` (`paths:` when partial) |
+   | Recurring procedure (2+ times) | `.claude/skills/how-to-<task>/SKILL.md`, built with `skill-creator`'s structure |
+   | Routing (moved file, new command, new domain term) | `AGENTS.md` (Map, Commands, Vocabulary, Knowledge index) |
+   | The owner's personal way, this repo only | `.claude/rules/<topic>.local.md` |
+   | The owner's personal way, any project | `~/.claude/rules/owner-profile.md` (see below) |
+   | Enforceable by a tool | Propose the lint/CI/git-hook check instead of prose |
+   | One piece of work only | The spec's Decisions |
+3. **Ledger before law.** One occurrence → a line in `.claude/rules/_candidates.md` with the date,
+   evidence (`file:line`, PR, quote) and a count. Second occurrence → promote. An explicit owner order
+   ("always", "never", a correction) promotes immediately.
+4. **One owner per rule.** Before writing, search rules, `AGENTS.md`, the core rules and the owner profile
+   for the same topic. Exists → strengthen or correct that entry. Never add a second one.
+5. **Evidence and stamp.** A rule cites 2+ examples or the owner's words, and carries
+   `origin: <short sha>` and `confirmed: <date>`. A how-to carries a real template from the code.
+6. **Keep the Knowledge index true.** Every new or removed rule and how-to updates the one-line entry in
+   `AGENTS.md` → Knowledge, so agents know what exists without loading it.
+7. **Propose once, write with "ok".** One batched diff per task: destination + exact text + evidence.
 
-## Keep the map true
-`AGENTS.md` is fixed in the same piece of work that makes it false: a moved central file, a renamed
-command, a new domain. Same for `paths:` and how-to skills that cite moved files.
-
-## Short retro (after a delivery, or when a task went badly)
-Where did the agent get lost (missing pointer)? Which error could a check catch? Which instruction never
-changes behavior (remove it)? What information was missing? Shortcuts with no "when to evolve" trigger.
+## Owner profile: learning how the owner works
+`~/.claude/rules/owner-profile.md` holds how the owner likes things across every project: communication,
+approvals, naming, commit and PR style, review taste, what they always reject. Two sections:
+- **Confirmed** (always on, keep under ~60 lines).
+- **Seen in one project** (`preference · project · evidence · date`). When the same preference shows up
+  in a second project, propose moving it to Confirmed; delete the project-local copies.
+Corrections are the richest signal: each one asks "is this about this repo or about how the owner
+works?". When unsure, ask in the same batch.
 
 ## Brakes
-One occurrence is not a rule. Nothing duplicated between `AGENTS.md` and rules. Do not write down what a
-command already answers. Aged rules are deleted, not parked. Secrets and personal data never enter a rule.
+One occurrence is not a rule (unless the owner ordered it). Nothing duplicated across files. Do not write
+what a command already answers. Aged rules are deleted, not parked. No secrets, no personal data of
+customers, ever. Auto memory and handoff notes are scratch: anything durable is moved here.
 
 ## Output · Done when
-Destination + diff + evidence, written only after "ok". Done when a user correction becomes a rule with
-evidence, a moved file leaves with the map updated, and personal taste never reaches the team's git.
+One batched proposal (or nothing), written after "ok". Done when the same correction never has to be
+made twice and the map, the rules and the Knowledge index match the code.

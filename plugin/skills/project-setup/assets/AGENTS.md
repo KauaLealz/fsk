@@ -24,6 +24,19 @@
 |---|---|---|---|
 | <domain> | `<path>` | `<path>`, `<path>` | `<path>` |
 
+## Tools
+- Browser proof: <`playwright-cli` | `npx playwright cli` | none: API + manual script>
+- Library docs: <`npx ctx7@latest` | none>
+- Code navigation: <LSP / code graph tool, if any>
+
+## Knowledge
+One line per rule and how-to, so agents know what exists without loading it. Kept true by
+`project-learning`; rebuilt by `knowledge-consolidation`.
+| Entry | Applies when |
+|---|---|
+| `.claude/rules/<topic>.md` | <when> |
+| `how-to-<task>` | <when> |
+
 ## Do not read
 <Generated code, vendored code, lockfiles, build output, large fixtures.>
 

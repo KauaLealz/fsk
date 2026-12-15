@@ -11,16 +11,17 @@ effort: medium
 means "found no problem under the conditions tested", and the conditions are stated.
 
 ## Protocol
-1. **Criteria before diff.** Read the spec's Verify section (or the chat criteria): setup, script per
+1. **Criteria before diff.** Read the spec's Verification section and its EARS criteria (or the short form): setup, scenario per
    criterion, required negatives, likely failure modes. The expected result comes from the spec, never
    recomputed from the implementation. Ambiguous criterion → "blocked", ask. Code and spec disagree →
    the code changes or the work goes back to planning; never edit the spec to pass.
 2. **Start the system. It is the default, not an option** (command in `AGENTS.md`). "Did not start it"
    only with the real reason written ("tried, failed with <error>"), never for speed.
 3. **Prove from the top down.** Browser journey > real request against real database/queue > integration
-   at the boundary. Go down a level only after naming what the level above cannot observe here. Use
-   whatever browser automation the session has (a browser tool, Playwright, an MCP); none available →
-   API plus a manual script for the owner, recorded as a fallback.
+   at the boundary. Go down a level only after naming what the level above cannot observe here. Use the
+   driver in `AGENTS.md` → Tools, by default `playwright-cli` (snapshots and screenshots go to disk;
+   read only what you need). Otherwise whatever browser tool the session has; none → API plus a manual
+   script for the owner, recorded as a fallback.
 4. **Look beyond the screen.** Console errors, network calls, persisted state (reload the page). Vary
    one thing at a time. Flaky → repeat 2–3 times and record the rate. Separate product failure from
    test failure.

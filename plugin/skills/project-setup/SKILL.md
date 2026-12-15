@@ -24,11 +24,16 @@ Layout it produces: `references/project-layout.md`. Templates: `assets/`.
    | `assets/global/karpathy-guidelines.md` | `~/.claude/rules/karpathy-guidelines.md` |
    | `assets/global/ponytail.md` | `~/.claude/rules/ponytail.md` |
    | `assets/global/i-have-adhd.md` | `~/.claude/rules/i-have-adhd.md` |
+   | `assets/owner-profile.md` | `~/.claude/rules/owner-profile.md`, **only when missing**: it is the owner's learned profile and is never overwritten |
    One global skill goes to `~/.claude/skills/`, available in every session and preloadable by agents:
    `assets/global-skills/humanizer/` → `~/.claude/skills/humanizer/` (both files).
    Sources live in `${CLAUDE_PLUGIN_ROOT}/skills/project-setup/`. Compare each with what is installed;
    missing or different → list them in one line and copy with one "ok". Never edit them in place;
-   personal preferences go to `~/.claude/rules/<topic>.md`. If the owner also installed the upstream
+   personal preferences go to the owner profile.
+   **Tools the agents use (offer once, install with "ok"):** `playwright-cli` for browser proof
+   (`npm install -g @playwright/cli@latest`, unless the project already has Playwright: then
+   `npx playwright cli`) and Context7 for current library docs (`npx ctx7@latest`, nothing to install).
+   Record what is available in `AGENTS.md` → Tools. If the owner also installed the upstream
    Ponytail or I-Have-ADHD plugins, say once that the rules now duplicate them and suggest disabling one.
 2. **Detect the mode.**
    - **New:** no product code yet.
@@ -58,6 +63,7 @@ Layout it produces: `references/project-layout.md`. Templates: `assets/`.
    - `.claude/settings.json` permissions from `assets/settings.json`, merged into what exists, never
      replacing it.
    - `.gitignore` block from `assets/gitignore.txt` (personal `*.local.*` files stay out of git).
+   - The Knowledge index in `AGENTS.md`: one line per rule and how-to written now.
 8. **No way to prove behavior?** Propose the minimum: one command that starts the app and one smoke
    check of login plus the critical journeys. Record the journeys in `AGENTS.md`.
 9. **Existing instructions from other tools:** migrate what is still true into rules, remove the old

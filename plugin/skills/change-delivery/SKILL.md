@@ -28,6 +28,9 @@ without "ok".
 7. **Ask once:** "Push branch X and open the PR to Y?" Push, PR and merge only after "ok".
 8. **After the PR:** red CI → `bug-diagnosis`; review comments → answer and fix in the same PR; after
    merge and with "ok", remove the local branch or worktree.
+9. **Close the loop:** run `project-learning` on what this delivery taught (review comments are the best
+   signal). The delivery changed structure, or it is the ~10th since the last one → suggest
+   `knowledge-consolidation` in one line.
 
 ## Brakes
 Never bypass hooks. Never force-push a shared branch. Headless with no human: commit locally, stop

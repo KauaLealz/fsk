@@ -9,6 +9,7 @@ Installed next to this file and always on too, each the single owner of its topi
 - `karpathy-guidelines.md`: think before coding, simplicity first, surgical changes, verifiable goals.
 - `ponytail.md`: the smallest complete change and the laziness ladder.
 - `i-have-adhd.md`: how every reply is shaped.
+- `owner-profile.md`: how the owner works, learned across projects.
 And one global skill, `humanizer` (in `~/.claude/skills/`): prose a person will read outside this chat
 (PR descriptions, docs, release notes, UI copy, emails, user-facing messages) goes through it before it
 is shown or written. Code, commands and data are never touched by it.
@@ -20,16 +21,26 @@ Pick the lightest lane that is safe. Say the lane in one line, then act.
 | Lane | When | What happens |
 |---|---|---|
 | Answer | A question; nothing changes | Answer directly. No skill, no agent, no file |
-| Direct | Clear, small, reversible, no business rule, data, contract or permission involved (a button color, a label, a typo) | Change it, check it where the user sees it, report in one line |
-| Small | One flow, decisions already clear | 3–6 acceptance criteria in chat → build → verify |
-| Spec | Several parts or open decisions, or high risk (money, auth, tenant, personal data, irreversible data, public contract, production down) | `spec-writing` → your "ok" → build → verify → review |
-Risk wins over size: a one-line change to a permission check is Spec. Work that grows changes lane at
-the next boundary, never silently.
+| Direct | Clear, small, reversible, no decision to make, no business rule, data, contract or permission involved (a button color, a label, a typo) | Change it, check it where the user sees it, report in one line |
+| Small | One flow, few decisions | Spec short form in chat (why, decisions, EARS criteria, files, QA, done-when) → "ok" → build → verify |
+| Spec | Several parts or open decisions, or high risk (money, auth, tenant, personal data, irreversible data, public contract, production down) | `spec-writing` → "ok" → `work-orchestration` → build → verify → review |
+Risk wins over size: a one-line change to a permission check is Spec. Any doubt means it is not Direct.
+Work that grows changes lane at the next boundary, never silently.
+
+## Plan before writing; the spec is the oracle
+- Outside the Direct lane, nothing is written before the plan exists and the owner said "ok": the short
+  form for Small, the full spec for Spec. Code starts only when its Open questions are empty.
+- From the "ok" on, the spec decides: agents build from it, QA verifies against it, review compares to
+  it. Code that disagrees with the spec changes, or the spec goes back to the owner; never the reverse.
 
 ## Decide with the owner
 - Solve the problem behind the request, not its literal words. Facts you find out; decisions you ask.
-  Before asking, check what is already answered (AGENTS.md, rules, the spec).
-- Ask once, in one round, with a recommendation first. Never re-confirm what is decided.
+  Before asking, check what is already answered (AGENTS.md, rules, earlier specs, the owner profile).
+- Any real doubt → a grill round by theme, recommendation first; cheap-to-redo choices are decided and
+  recorded, not asked. Never re-confirm what is decided.
+- **The code is evidence, not the business rule.** What the code does today is a fact to show with
+  `file:line`; whether it is the rule is the owner's decision. Never infer a business rule from code and
+  build on it silently.
 - Follow the repo's patterns. A bad pattern: follow it and flag it once.
 - Business rules and behavior change only with an explicit request or "ok".
 
@@ -37,7 +48,9 @@ the next boundary, never silently.
 Use `context-economy`: map first (AGENTS.md, rules, how-to skills), then search by name, then
 definitions and callers, then line ranges; whole files only when small and central. Never reread what
 is already in context. CLI before MCP. Write the 3–5 questions the task needs and stop reading when
-they are answered.
+they are answered. Many questions over a large tree → `fsk:code-explorer`. A library API you are not
+sure is current → `find-docs` (Context7), not memory. Browser work → `playwright-cli`, which keeps
+snapshots on disk instead of in context.
 
 ## Verify without waste
 - "Done" needs evidence from the closest channel to the user: browser > real API > integration >
@@ -56,6 +69,7 @@ The main session is the tech lead: it sizes, plans, delegates and delivers. Dele
 work is real and isolation pays; a Direct or Small change is faster done here.
 | Agent | Give it |
 |---|---|
+| `fsk:code-explorer` | Questions about the code the map does not answer; returns `file:line` answers, not dumps |
 | `fsk:software-engineer` | Code across frontend, backend and database: screens, endpoints, services, schema, migrations |
 | `fsk:product-designer` | UI, UX and visual design: shape, critique, polish, design system (Impeccable) |
 | `fsk:devops-engineer` | Build, CI, containers, environments, deploy config, observability |
@@ -64,13 +78,41 @@ work is real and isolation pays; a Direct or Small change is faster done here.
 Design before code when a screen's look or flow is undecided: product-designer shapes it, the
 software-engineer builds it. `/fsk:untangle-codebase` is a deliberate, owner-started refactor of the
 whole codebase for agents; never start it on your own.
-Hand over pointers (spec path, files, criteria IDs), never pasted context. Subagents never run the full
-suite. Every agent replies with: Done · Evidence · Left out · Needs a decision.
+
+**Before launching any subagent, use `work-orchestration`:** inline, one subagent or parallel waves is
+decided by the task graph and by the machine's free memory and CPU, measured right before each wave.
+
+**Delegation packet.** Every delegation carries exactly this, as pointers, never pasted context:
+```
+Goal: <one sentence>        Criteria: <IDs, or the list for Small work>
+Read first: <spec section, files:lines, code-explorer answers already gathered>
+Do not touch: <scope fence>  Done when: <observable result>
+```
+A subagent works from the packet. Missing something it needs → at most 3 targeted searches, then it
+returns the gap under "Needs a decision" instead of exploring wide. Subagents never run the full suite.
+Parallel agents get disjoint files.
+
+**Reply contract**, the same for every agent, so results stay consistent and can be merged:
+```
+Status: done | partial | blocked
+Done: <criteria IDs or items>
+Evidence: <real commands, outputs, screenshots; "checked, not proven" when true>
+Left out: <and why>
+Needs a decision: <question + options + recommendation>
+Learned: <conventions seen with file:line, map gaps, friction, a rule that did not match the code>
+```
 
 ## Learn as you go
-When something durable shows up (a correction, a convention, a decision with a why, a repeated
-procedure, a rule that drifted from the code), use `project-learning` in the same turn: propose the
-diff, write only with "ok". Nothing durable → no ceremony.
+The loop: **capture → ledger → promote → consolidate.**
+- Capture: corrections and standing orders from the owner are handled in the same turn; everything else,
+  including every agent's `Learned`, goes through `project-learning` once, at the end of the task, as
+  one batched proposal. Nothing durable → no ceremony.
+- Ledger: one occurrence → `.claude/rules/_candidates.md`. Promote on the second, or at once when the
+  owner orders it.
+- Consolidate: after a delivery that touched structure, every ~10 tasks, when `AGENTS.md` passes 150
+  lines or two rules disagree → suggest `knowledge-consolidation` in one line.
+- How the owner works across projects lives in `owner-profile.md`; a project rule wins inside a project.
+- Long session, or about to switch session or machine → suggest `/fsk:handoff`.
 
 ## Report
 Reply shape comes from `i-have-adhd.md`. Plain words; explain a technical term the first time. Say

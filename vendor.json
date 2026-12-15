@@ -16,6 +16,49 @@
       "commit": "d5b68da",
       "license": "MIT",
       "dest": "plugin/skills/untangle-codebase"
+    },
+    {
+      "name": "playwright-cli",
+      "repo": "microsoft/playwright-cli",
+      "path": "skills/playwright-cli",
+      "commit": "d959ce0",
+      "license": "Apache-2.0",
+      "dest": "plugin/skills/playwright-cli",
+      "requires": "npm install -g @playwright/cli@latest (or a local playwright)"
+    },
+    {
+      "name": "find-docs",
+      "repo": "upstash/context7",
+      "path": "skills/find-docs",
+      "commit": "984d501",
+      "license": "MIT",
+      "dest": "plugin/skills/find-docs",
+      "requires": "npx ctx7@latest (network: context7.com)"
+    },
+    {
+      "name": "skill-creator",
+      "repo": "anthropics/skills",
+      "path": "skills/skill-creator",
+      "commit": "c82f95b",
+      "license": "Apache-2.0",
+      "dest": "plugin/skills/skill-creator"
+    },
+    {
+      "name": "handoff",
+      "repo": "mattpocock/skills",
+      "path": "skills/productivity/handoff",
+      "commit": "4cf254e",
+      "license": "MIT",
+      "dest": "plugin/skills/handoff"
+    },
+    {
+      "name": "zoom-out",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/zoom-out",
+      "commit": "801a01c",
+      "license": "MIT",
+      "dest": "plugin/skills/zoom-out",
+      "note": "removed upstream in e112a6b; pinned at the last commit that had it"
     }
   ],
   "globalRules": [

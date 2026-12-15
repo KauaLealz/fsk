@@ -9,7 +9,7 @@
     {
       "name": "fsk",
       "source": "./plugin",
-      "description": "5 agents (developer, designer, DevOps, QA, reviewer), 12 behavior skills, Impeccable and untangle-codebase. Run /fsk:project-setup once per project."
+      "description": "6 agents (explorer, developer, designer, DevOps, QA, reviewer), spec-as-oracle flow, resource-aware orchestration and a learning loop. Run /fsk:project-setup once per project."
     }
   ]
 }

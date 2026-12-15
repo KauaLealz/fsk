@@ -1,9 +1,9 @@
 # fsk
 
-A technology-agnostic engineering kit for Claude Code. Five agents (developer, designer, DevOps, QA,
-reviewer), each with its skills attached. Karpathy, Ponytail and I-Have-ADHD are always on, everywhere.
-A spec-driven flow with proof in the browser, and a project knowledge base that gets sharper every
-session.
+A technology-agnostic engineering kit for Claude Code. Six agents (explorer, developer, designer,
+DevOps, QA, reviewer), each with its skills attached. Karpathy, Ponytail and I-Have-ADHD are always on,
+everywhere. A spec that is the oracle of all work, resource-aware parallelism, proof in the browser, and
+a learning loop that turns every task into better rules, skills and a truer `AGENTS.md`.
 
 **The kit defines behavior, never technique.** Nothing in it knows your framework, database or host.
 What is specific to a project (commands, conventions, how a DTO is written there) lives in that
@@ -37,7 +37,8 @@ The first run installs the global rules in `~/.claude/rules/` (one "ok"):
 | `ponytail.md` | The smallest complete change; the laziness ladder |
 | `i-have-adhd.md` | How every reply is shaped: action first, numbered steps, no tangents |
 
-It also installs one global skill, [humanizer](https://github.com/blader/humanizer), in
+It installs `~/.claude/rules/owner-profile.md` only when missing (it is your learned profile), and
+offers `playwright-cli` (Context7 needs no install). It also installs one global skill, [humanizer](https://github.com/blader/humanizer), in
 `~/.claude/skills/humanizer/`: any prose a person reads outside the chat (PR descriptions, docs, release
 notes, UI copy, emails) goes through it.
 
@@ -53,26 +54,61 @@ The main session is the tech lead. It sizes every request and picks the lightest
 |---|---|---|
 | Answer | "Where is the invoice total computed?" | An answer. No skill, no agent, no file |
 | Direct | "Make the save button green" | Changed, checked where the user sees it, one-line report |
-| Small | "Add a CPF filter to the client list" | 3–6 criteria in chat → build → verify |
-| Spec | "Let tenants share invoices with their accountant" | `spec-writing` → your "ok" → `product-designer` shapes the screens if undecided → `software-engineer` builds → `qa-engineer` verifies → `code-reviewer` reviews → `change-delivery` asks before push/PR |
+| Small | "Add a CPF filter to the client list" | Spec short form in chat → your "ok" → build → verify |
+| Spec | "Let tenants share invoices with their accountant" | `spec-writing` (grill until no open question) → your "ok" → `work-orchestration` plans the waves → `product-designer` shapes undecided screens → `software-engineer` builds → `qa-engineer` verifies → `code-reviewer` reviews → `change-delivery` asks before push/PR → `project-learning` |
 
 Risk wins over size: a one-line change to a permission check is Spec.
+
+### The spec is the oracle
+Nothing outside the Direct lane is written before the plan exists and you said "ok". The spec
+(`spec-writing/references/spec.md`) takes the best of GitHub Spec Kit (prioritized stories, open
+questions marked instead of guessed, a readiness gate) and Kiro (EARS acceptance criteria, tasks in
+waves), in one file organized by reader:
+
+0 Open questions (must be empty) · 1 Why · 2 Agreement · 3 Decisions with source · 4 Stories and EARS
+criteria, edge cases, behavior changes · 5 Design · 6 Files and tasks in waves · 7 QA scenarios ·
+8 Done when · 9 Delivery · 10 Sweep · 11 Changelog
+
+Every business rule needs **you** as its source. The code is evidence of what happens today, never the
+rule by itself: the agent shows `file:line` and asks.
+
+### Parallel only when the machine can carry it
+`work-orchestration` decides inline, one subagent or parallel waves from the task graph, and measures
+free memory, swap and load right before each wave. Short on memory or under load → sequential. One app,
+one database and one browser per machine; builders may run in parallel, browser verification does not.
+
+### The learning loop
+capture → ledger → promote → consolidate.
+- Every agent reply ends with `Learned`; `project-learning` turns those and your corrections into one
+  batched proposal per task.
+- Seen once → `.claude/rules/_candidates.md`; seen twice (or ordered by you) → a rule, a how-to skill
+  (built with `skill-creator`) or a line in `AGENTS.md`, whose Knowledge index lists everything that exists.
+- How you work across projects goes to `~/.claude/rules/owner-profile.md` (seen in a second project →
+  confirmed).
+- `knowledge-consolidation` proves every entry against the code, merges, prunes and keeps budgets.
 
 ## Agents
 
 Each agent preloads its skills and says when to use each one. Delegation is native: the main session
 picks the agent from its description. You can also call one: `@agent-fsk:software-engineer`.
 
-| Agent | Does | Skills attached |
-|---|---|---|
-| `software-engineer` | Frontend, backend and database: screens, endpoints, services, schema, migrations | context-economy · architecture-decisions · schema-evolution · test-strategy · bug-diagnosis |
-| `product-designer` | UI, UX, visual design, design system | impeccable · context-economy · humanizer |
-| `devops-engineer` | CI, containers, environments, deploy config, observability | context-economy · release-safety · architecture-decisions · bug-diagnosis |
-| `qa-engineer` | Blind verification against the criteria | change-verification · test-strategy |
-| `code-reviewer` | Read-only review against spec and rules | code-review · architecture-decisions |
+Every agent receives the same delegation packet (Goal · Criteria · Read first · Do not touch · Done
+when), has a context budget and a self-check, and answers with the same contract (Status · Done ·
+Evidence · Left out · Needs a decision · Learned). Only the skills used on nearly every run are
+preloaded; the rest load on demand.
 
-The main session keeps `spec-writing`, `change-delivery`, `project-learning`, `project-setup` and
-`untangle-codebase`.
+| Agent | Does | Preloaded | On demand |
+|---|---|---|---|
+| `code-explorer` | Read-only answers with `file:line`; zoom-out maps (runs on Sonnet, low effort) | context-economy | find-docs |
+| `software-engineer` | Frontend, backend and database | context-economy · test-strategy | schema-evolution · architecture-decisions · bug-diagnosis · find-docs · playwright-cli |
+| `product-designer` | UI, UX, visual design, design system, UI copy | impeccable · humanizer | context-economy · playwright-cli |
+| `devops-engineer` | CI, containers, environments, deploy, observability | release-safety · context-economy | architecture-decisions · bug-diagnosis · find-docs |
+| `qa-engineer` | Blind verification against the criteria | change-verification · playwright-cli | test-strategy · bug-diagnosis |
+| `code-reviewer` | Read-only review against spec and rules | code-review | architecture-decisions · schema-evolution · find-docs |
+
+The main session keeps `spec-writing`, `work-orchestration`, `change-delivery`, `project-learning`,
+`knowledge-consolidation`, `project-setup`, and the commands `/fsk:handoff`, `/fsk:zoom-out`,
+`/fsk:untangle-codebase`.
 
 ## Skills
 
@@ -84,7 +120,9 @@ skills keep their original names so you recognize them and can update them.
 | `project-setup` | You run it once per project; read-only on existing code |
 | `project-learning` | Automatically, when something durable shows up; writes only with "ok" |
 | `context-economy` | Before reading code or calling an MCP server |
-| `spec-writing` | Spec-lane work: interview, agreement, criteria, attack plan |
+| `spec-writing` | Before any non-Direct work: the spec that becomes the oracle |
+| `work-orchestration` | Before launching subagents: inline, one, or parallel waves, by free resources |
+| `knowledge-consolidation` | After structural deliveries, every ~10 tasks, or when the base grows |
 | `test-strategy` | Writing, planning or running tests |
 | `change-verification` | Closing any change: browser > API > integration |
 | `code-review` | Before your review and before delivery |
@@ -95,6 +133,11 @@ skills keep their original names so you recognize them and can update them.
 | `change-delivery` | Commits, branch, PR, in the team's format |
 | `impeccable` (upstream) | Design: shape, critique, audit, polish, typeset, layout, animate, design system |
 | `untangle-codebase` (upstream) | You run it: a full refactor so agents read less and break less |
+| `playwright-cli` (upstream) | Driving the browser for proof; snapshots stay on disk |
+| `find-docs` (upstream, Context7) | Current library and framework docs instead of memory |
+| `skill-creator` (upstream) | Building how-to skills during learning and consolidation |
+| `handoff` (upstream) | You run it: a handoff document for a fresh session |
+| `zoom-out` (upstream) | You run it: a map of the area one level up |
 
 ## Upstream content
 
@@ -109,6 +152,11 @@ the top of each global rule.
 | impeccable | pbakaus/impeccable | Apache-2.0 | Skill (without its hooks and agents; reviewer steps run inline) |
 | untangle-codebase | caldoai/skills (Maze) | MIT | Skill |
 | humanizer | blader/humanizer | MIT | Global skill in `~/.claude/skills/` |
+| playwright-cli | microsoft/playwright-cli | Apache-2.0 | Skill (needs `npm i -g @playwright/cli` or a local Playwright) |
+| find-docs | upstash/context7 | MIT | Skill (runs `npx ctx7@latest`) |
+| skill-creator | anthropics/skills | Apache-2.0 | Skill |
+| handoff | mattpocock/skills | MIT | Skill (command) |
+| zoom-out | mattpocock/skills | MIT | Skill (command; removed upstream, pinned at the last commit that had it) |
 
 Impeccable downloads its engine from GitHub releases on first use; without it, it reads `PRODUCT.md` and
 `DESIGN.md` directly.

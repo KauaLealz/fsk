@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0 · 2026-12-15
+
+- The spec is the oracle: open questions must be empty before code; decisions carry their source and
+  every business rule needs the owner; EARS acceptance criteria; files and tasks in waves; QA scenarios;
+  done-when; readiness gate. Small work uses a short form with "ok". Inspired by Spec Kit and Kiro.
+- `work-orchestration`: inline, one subagent or parallel waves, decided by the task graph and by free
+  memory, swap and load measured before each wave.
+- `code-explorer` agent (read-only, Sonnet, low effort).
+- Agents: delegation packet, context budget, minimal preloads with on-demand skills, self-check, one
+  reply contract with `Learned`.
+- Learning loop: `project-learning` batches signals and routes them (rules, how-to skills, AGENTS.md
+  Knowledge index, owner profile); new `knowledge-consolidation`; `~/.claude/rules/owner-profile.md`.
+- Upstream: playwright-cli, find-docs (Context7), skill-creator, handoff, zoom-out.
+
 ## 0.3.1 · 2026-12-15
 
 - `humanizer` (blader/humanizer, MIT, pinned) installed globally in `~/.claude/skills/` by
