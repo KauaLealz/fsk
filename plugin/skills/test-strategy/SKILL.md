@@ -53,6 +53,13 @@ cheap).
 - **Phases and subagents:** each runs only its scope and reports command + output; subagents never run
   the global suite; whoever integrates runs it once. Say this explicitly when delegating.
 
+## Behavior that is not deterministic (LLM agents, generated text, ranking)
+One run proves nothing. Define the criterion as a property or a rubric ("cites a source", "never
+refuses a valid request", "stays inside the tenant"), run the scenario N times (3 for smoke, 10+ for a
+risky change), report pass rate per criterion, and treat any tenant, permission or safety failure as a
+fail whatever the rate. Keep the rounds' inputs and outputs as evidence. A durable test asserts the
+property, never the exact wording.
+
 ## Repo without tests
 On the first non-trivial change, the infrastructure is part of the work: a runner behind one command
 and a smoke of login plus the critical journeys (recorded in `AGENTS.md`). Exceptions, with manual

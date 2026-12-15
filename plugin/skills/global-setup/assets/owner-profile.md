@@ -7,5 +7,8 @@ over this file inside that project.
 ## Confirmed
 <!-- One line each: the preference · why, if known · confirmed <date> -->
 
+## By organization
+<!-- client or employer: language of code and commits, PR style, tools. One block per organization; never applied to another. -->
+
 ## Seen in one project
 <!-- preference · project · evidence · date. A second project promotes it to Confirmed. -->

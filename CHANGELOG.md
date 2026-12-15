@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.6.0 · 2026-12-15
+
+Fixes from a paper simulation of real projects (team repos, production data, older kits).
+
+- **Fixed:** global updates are detected by SHA-256, not by a version marker (and the marker now equals the
+  plugin version); `.env.example` is no longer denied; the resource probe reads *available* memory; nested
+  `AGENTS.md` files get a sibling `CLAUDE.md` so the root one does not hide them; spec leftovers
+  (`notes.md`, "attack plan", failure-mode location); global files are copied by a script, byte for byte.
+- **Scripts:** `install.mjs` (global install, legacy scan), `probe.mjs` (cores, available memory, swap,
+  load, verdict), `check-spec.mjs` (readiness gate).
+- **New skills:** `spec-execution` (task state, commits, resume, 2-round fix loop, follow-ups) and
+  `project-bootstrap` (product → stack → first slice deployed → design baseline).
+- **project-setup:** team mode with a personal overlay, work-in-flight check, migration of older kits
+  (plumb blocks, vault pointers, `context/`, `howtos/`), Environments section, post-merge delivery flow,
+  follow-up destination, `allow`/`ask`/`deny` permissions, `DESIGN.md` offer, health pass skipped over
+  areas in motion.
+- **Orchestration:** one worktree and branch per parallel agent; subagents never merge, push or switch
+  branches; git state verified after each wave; reserved migration numbers and frozen interfaces.
+- **Lighter simple work:** risk judged by what the diff touches; proportional proof; Impeccable and
+  find-docs no longer fire on trivial edits.
+- **Delivery:** a merge that deploys is a release: backup before data changes, deploy watch, read-only
+  production smoke.
+- **Learning:** organization scope in the owner profile, measurable consolidation trigger (10 batches),
+  kit-feedback file, gotchas as path-scoped rules.
+- **Also:** non-deterministic behavior testing, privacy/locale/cost/observability sweep, cross-repo specs
+  and epics, UI quality bar for builders, design critique pass, non-English prose rule, `evals/scenarios.md`.
+
 ## 0.5.0 · 2026-12-15
 
 - `global-setup` (machine scope): global rules, owner profile, humanizer, tool checks, personal safety

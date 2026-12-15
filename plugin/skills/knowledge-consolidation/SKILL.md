@@ -41,6 +41,9 @@ owner, is cheap to load, and changes behavior. What does not pass is merged, mov
 8. **Propose one diff** grouped as: proven · merged · promoted · deleted · new checks · questions.
    Write with "ok"; team files go by PR, personal files directly.
 
+## Counter
+When it finishes, reset `AGENTS.md` → Health → learning batches to 0 and set the consolidation date.
+
 ## Brakes
 Never invent a convention to fill a gap. Never delete a rule the owner ordered without asking. Do not
 touch product code. Do not rewrite style for its own sake; keep diffs reviewable.

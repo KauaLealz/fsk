@@ -1,5 +1,11 @@
 {
   "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git worktree list *)"
+    ],
     "ask": [
       "Bash(git push *)",
       "Bash(git merge *)",
@@ -16,9 +22,14 @@
       "Bash(git push * --force)",
       "Bash(git commit * --no-verify *)",
       "Read(./.env)",
-      "Read(./.env.*)",
+      "Read(./.env.local)",
+      "Read(./.env.production)",
+      "Read(./.env.staging)",
       "Read(./**/.env)",
-      "Read(./**/.env.*)"
+      "Read(./**/.env.local)",
+      "Read(./**/.env.production)",
+      "Read(./**/.env.staging)"
     ]
-  }
+  },
+  "_note": "Template. project-setup adds to allow the commands it validated (test one thing, lint, type check, build); to ask the deploy, migrate and MCP-write commands the project uses; to deny the real secret files that exist. Remove this key when merging."
 }

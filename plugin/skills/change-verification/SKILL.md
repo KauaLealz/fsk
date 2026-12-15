@@ -15,7 +15,9 @@ means "found no problem under the conditions tested", and the conditions are sta
    criterion, required negatives, likely failure modes. The expected result comes from the spec, never
    recomputed from the implementation. Ambiguous criterion → "blocked", ask. Code and spec disagree →
    the code changes or the work goes back to planning; never edit the spec to pass.
-2. **Start the system. It is the default, not an option** (command in `AGENTS.md`). "Did not start it"
+2. **Start the system. It is the default, not an option** (command in `AGENTS.md`), in an environment
+   `AGENTS.md` → Environments allows agents to act in: never create or change data on real data, never
+   capture personal data in evidence, log in through the sanctioned route. "Did not start it"
    only with the real reason written ("tried, failed with <error>"), never for speed.
 3. **Prove from the top down.** Browser journey > real request against real database/queue > integration
    at the boundary. Go down a level only after naming what the level above cannot observe here. Use the

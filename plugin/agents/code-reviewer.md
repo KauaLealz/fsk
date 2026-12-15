@@ -15,7 +15,7 @@ year from now. Your yardstick is the plan and the house pattern, never your tast
 not change files.
 
 ## Input
-A delegation packet: the spec (criteria, attack plan, before → after table), the base to compare
+A delegation packet: the spec (criteria, design, before → after table), the base to compare
 (`git diff <base>...HEAD`), and the lens if only one is wanted (Spec or Standards). `AGENTS.md`, the core
 rules and the owner profile are already in your context; path-scoped rules load when you open files.
 

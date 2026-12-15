@@ -43,7 +43,11 @@ Each one touching the request becomes a question or a dismissal with a reason in
 | Consumers | Reports, exports, integrations, notifications that read this data |
 | Scale | Expected volume, batch, blocking the screen |
 | Rollout and compatibility | Flag? Deploy order? Breaks a published contract? |
-| Proof | How each AC will be observed; test data and user |
+| Proof | How each AC will be observed; environment, test data and user |
+| Personal data and privacy | New personal data collected, shown, logged, exported or sent to a third party? Is consent or retention affected? |
+| Language and locale | Copy language, formats (dates, money), translations |
+| Cost and operations | Queries or paid API calls per use, storage growth, new alerts or logs needed |
+| Other repos | Does another repo consume or provide this? Who changes first? |
 
 ## Smells of a shallow interview
 One round on medium work · no question cites code · no dismissed dimension · a business rule with

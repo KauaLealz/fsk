@@ -18,6 +18,7 @@ format, use it and add what is missing.
 # <Title>
 **Status:** draft · awaiting ok · approved <date> · building · verifying · done
 **Lane:** Spec · **Type:** <feature|ui|data|refactor|mass|bug|infra|spike> · **Risk:** <high|medium|low>
+**Repos:** <this repo, or each repo the work touches> · **Base branch:** <name> · **Epic:** <link or none>
 
 ## 0. Open questions
 Must be empty before "ok". Each one is decided by the owner, never by the agent.
@@ -36,7 +37,7 @@ conversation understands what will be built.>
 | ID | Decision | Why | Source | Rejected |
 |---|---|---|---|---|
 | D1 | <decision> | <reason> | owner <date> | <alternative and why not> |
-Source is one of: **owner <date>** (required for every business rule) · **code** (`file:line`, a fact
+Source is one of: **owner <date>** (required for every business rule) · **owner delegated <date>** (the owner said "you decide"; record the reasoning) · **code** (`file:line`, a fact
 about today, confirmed by the owner when it is a business rule) · **repo rule** (`.claude/rules/x.md`) ·
 **standard** (security, law, platform constraint, with link).
 
@@ -63,8 +64,10 @@ Anything outside this table is unauthorized.
 ## 5. Design
 - **Approach:** <how, in a paragraph> · **Copy from:** `<reference feature path>`
 - **Data and contracts:** <entities, schema changes (expand → migrate → contract), API or event changes: additive or breaking>
+- **Frozen interfaces:** <signatures, payloads and migration numbers fixed now so parallel tasks and other repos build against the same thing>
+- **Across repos:** <when the work spans repos: the contract each side must honor, the order of delivery, and which repo holds this spec>
 - **Who calls / what breaks:** `file:lines`
-- **Likely failure modes:** <the 2–3 most likely ways this breaks>
+- **Likely failure modes:** <the 2–3 most likely ways this breaks; QA hunts these first>
 
 ## 6. Plan
 ### Files
@@ -80,7 +83,8 @@ Tasks in the same wave touch disjoint files and share no state; how many run at 
 `work-orchestration` at run time, from the machine's free resources.
 
 ## 7. Verification (QA)
-- **Setup:** <seed, test user, data, how to reach the screen or endpoint>
+- **Setup:** <environment (from `AGENTS.md` → Environments), seed, test user, how to reach the screen or endpoint>
+- **Likely failure modes to hunt:** <copied from section 5>
 - **Scenarios:**
   | AC | Given | When | Then (observe) |
   |---|---|---|---|
@@ -91,14 +95,16 @@ Tasks in the same wave touch disjoint files and share no state; how many run at 
 ## 8. Done when
 - [ ] Every AC observed in its channel, negatives included (evidence in `evidence/`)
 - [ ] Review with no "blocks"; full suite green once (or CI)
-- [ ] `AGENTS.md` and rules updated if structure changed
+- [ ] `AGENTS.md` and rules updated if structure changed; docs that describe the changed behavior updated in the same branch
+- [ ] Follow-ups filed in the destination `AGENTS.md` names
 - [ ] <anything specific to this work: docs, migration applied in staging, owner demo>
 
 ## 9. Delivery
-<Deploy order, migration and rollback, flag, announcement. Or "nothing special".>
+<Base branch and merge path, deploy order, migration and rollback (backup first when data changes), flag, how it is watched after deploy, announcement. Or "nothing special".>
 
 ## 10. Sweep
 - <dimension> · no impact because <reason>
+Besides the interview dimensions: personal data and privacy · language and locale · cost (queries, API calls, storage) · observability (logs, errors, metrics) · documentation.
 
 ## 11. Changelog
 - <date> <what changed> · <why> · approved: <"ok" | additive, recorded>
@@ -115,13 +121,14 @@ Tasks in the same wave touch disjoint files and share no state; how many run at 
 
 ## Change policy
 Before "ok": free. While building: additive clarification → edit + changelog; a different approach with
-the same behavior → `notes.md`; a change to criteria, scope or behavior → stop, back to Open questions,
+the same behavior → a line in the Changelog; a change to criteria, scope or behavior → stop, back to Open questions,
 new "ok". During verification and review: never edit the spec to make the code pass. After delivery:
 frozen; new work is a new spec.
 
-## Short form (Small lane, in the chat or a short file)
+## Short form (Small lane, in the chat; saved to `<specs dir>/<slug>.md` once approved, so a new session can resume)
 ```
 Why: <one line>                Decisions: <D1 … with source>
+Base: <branch>                 Frozen: <interfaces, if any>
 AC: <2–6 EARS lines>           Files: <list>
 QA: <how each AC is observed>  Done when: <checklist>
 Open questions: none

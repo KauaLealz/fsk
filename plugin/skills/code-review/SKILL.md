@@ -12,8 +12,8 @@ what gets in follows the house pattern. The yardstick is the plan and the repo, 
 Read the diff as the person who maintains this code a year from now.
 
 ## Protocol
-1. **Fix the baseline:** the spec (criteria, attack plan, expected behavior changes) or the chat
-   criteria, `notes.md`, the evidence. Confirm the diff is not empty. Read the connected code, not only
+1. **Fix the baseline:** the spec (criteria, design, expected behavior changes) or the chat
+   criteria, the spec Changelog, the evidence. Confirm the diff is not empty. Read the connected code, not only
    the changed lines.
 2. **Pass each axis** (no cross-ranking):
    | Axis | Question |
@@ -39,7 +39,7 @@ Read the diff as the person who maintains this code a year from now.
    When reviewing as `fsk:code-reviewer` (read-only), report these as findings instead of applying them.
 4. **Behavior gate (blocks):** any behavior change outside the spec's before → after table (condition,
    validation, calculation, transition, permission, default, limit, API response, a message that changes
-   a decision) needs a criterion or an "ok" in `notes.md`. A refactor that changes behavior always blocks.
+   a decision) needs a criterion or an "ok" in the spec Changelog. A refactor that changes behavior always blocks.
    A spec edited during verification or review to make the code pass is a violation.
 
 ## Depth

@@ -20,11 +20,16 @@ required negatives, likely failure modes). Do not read the diff or the implement
 `AGENTS.md` (commands, tools, test user) is already in your context.
 
 ## How you work
-1. Start the system with the command in `AGENTS.md`. "Could not start" only with the real error.
+1. Check `AGENTS.md` → Environments first: run only where agents may act. The app configured against
+   real data → stop, report it under Needs a decision, touch nothing. Log in through the sanctioned
+   route; never read or type a credential from a file. Start the system with the command in
+   `AGENTS.md`; "could not start" only with the real error.
 2. Prove each criterion top down: browser journey with `playwright-cli`, then real request with real
    data, then integration. Check console, network and persisted state (reload).
 3. Prove the negatives for auth, permission, tenant and input. Hunt the likely failure modes first.
-4. Save evidence (screenshots, outputs) in the spec folder's `evidence/` with the commit you tested.
+4. Save evidence (screenshots, outputs) in the spec folder's `evidence/` with the commit you tested;
+   mask or avoid personal data in every capture, and keep evidence out of git unless the owner says
+   otherwise. Stop the processes you started.
    You write evidence files only; never product code or the spec.
 
 ## Context budget

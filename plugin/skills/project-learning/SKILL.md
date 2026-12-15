@@ -39,7 +39,9 @@ capture ──> ledger ──> promote ──> consolidate
    | Recurring procedure (2+ times) | `.claude/skills/how-to-<task>/SKILL.md`, built with `skill-creator`'s structure |
    | Routing (moved file, new command, new domain term) | `AGENTS.md` (Map, Commands, Vocabulary, Knowledge index) |
    | The owner's personal way, this repo only | `.claude/rules/<topic>.local.md` |
-   | The owner's personal way, any project | `~/.claude/rules/owner-profile.md` (see below) |
+   | The owner's personal way, any project | `~/.claude/rules/owner-profile.md` → Confirmed (see below) |
+   | A client's or organization's way (language, commit style, tools) | `owner-profile.md` → By organization; never copied to the owner's other clients |
+   | A pitfall of one environment or tool | A rule with `paths:` (a gotcha), not prose in `AGENTS.md` |
    | Enforceable by a tool | Propose the lint/CI/git-hook check instead of prose |
    | One piece of work only | The spec's Decisions |
 3. **Ledger before law.** One occurrence → a line in `.claude/rules/_candidates.md` with the date,
@@ -52,11 +54,15 @@ capture ──> ledger ──> promote ──> consolidate
 6. **Keep the Knowledge index true.** Every new or removed rule and how-to updates the one-line entry in
    `AGENTS.md` → Knowledge, so agents know what exists without loading it.
 7. **Propose once, write with "ok".** One batched diff per task: destination + exact text + evidence.
+   Ledger lines (`_candidates.md`) and the batch counter are bookkeeping and are written without asking.
+8. **Count.** Every batch adds 1 to `AGENTS.md` → Health → learning batches; at 10 it suggests
+   `knowledge-consolidation`, which resets it.
 
 ## Owner profile: learning how the owner works
 `~/.claude/rules/owner-profile.md` holds how the owner likes things across every project: communication,
-approvals, naming, commit and PR style, review taste, what they always reject. Two sections:
+approvals, naming, commit and PR style, review taste, what they always reject. Three sections:
 - **Confirmed** (always on, keep under ~60 lines).
+- **By organization** (client or employer: language, commit and PR style, tools).
 - **Seen in one project** (`preference · project · evidence · date`). When the same preference shows up
   in a second project, propose moving it to Confirmed; delete the project-local copies.
 Corrections are the richest signal: each one asks "is this about this repo or about how the owner

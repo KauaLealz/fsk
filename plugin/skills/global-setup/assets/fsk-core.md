@@ -1,4 +1,4 @@
-<!-- fsk-core v0.3.0 · installed by /fsk:global-setup · edit through the kit, not here -->
+<!-- fsk-core v0.6.0 · installed by /fsk:global-setup · edit through the kit, not here -->
 # fsk core: how to work in any project
 
 Always on, in every session and every subagent. The fsk skills and agents assume these rules and never
@@ -21,15 +21,18 @@ Pick the lightest lane that is safe. Say the lane in one line, then act.
 | Lane | When | What happens |
 |---|---|---|
 | Answer | A question; nothing changes | Answer directly. No skill, no agent, no file |
-| Direct | Clear, small, reversible, no decision to make, no business rule, data, contract or permission involved (a button color, a label, a typo) | Change it, check it where the user sees it, report in one line |
+| Direct | Clear, small, reversible, one place, no decision to make (a button color, a label, a typo, local logic with an obvious answer) | Change it, check it where the user sees it (one URL or one command), report in one line |
 | Small | One flow, few decisions | Spec short form in chat (why, decisions, EARS criteria, files, QA, done-when) → "ok" → build → verify |
-| Spec | Several parts or open decisions, or high risk (money, auth, tenant, personal data, irreversible data, public contract, production down) | `spec-writing` → "ok" → `work-orchestration` → build → verify → review |
-Risk wins over size: a one-line change to a permission check is Spec. Any doubt means it is not Direct.
-Work that grows changes lane at the next boundary, never silently.
+| Spec | Several parts or open decisions, or high risk (money, auth, tenant, personal data, irreversible data, public contract, production down) | `spec-writing` → "ok" → `spec-execution` (uses `work-orchestration`) → verify → review |
+Risk is judged by what the diff touches, not by the product it sits in: copy or style in a money app is
+still Direct. Money, auth, tenant, personal data, a contract, a migration, a permission or shared config
+→ Spec, even for one line. Unsure between Direct and Small → Small (a question or a short plan), never
+the full spec. Work that grows changes lane at the next boundary, never silently.
 
 ## Plan before writing; the spec is the oracle
 - Outside the Direct lane, nothing is written before the plan exists and the owner said "ok": the short
-  form for Small, the full spec for Spec. Code starts only when its Open questions are empty.
+  form for Small, the full spec for Spec. Code starts only when its Open questions are empty. A new
+  product starts with `project-bootstrap`; work too big for one spec becomes an epic of specs.
 - From the "ok" on, the spec decides: agents build from it, QA verifies against it, review compares to
   it. Code that disagrees with the spec changes, or the spec goes back to the owner; never the reverse.
 
@@ -42,6 +45,12 @@ Work that grows changes lane at the next boundary, never silently.
   `file:line`; whether it is the rule is the owner's decision. Never infer a business rule from code and
   build on it silently.
 - Follow the repo's patterns. A bad pattern: follow it and flag it once.
+- Other people work here too (team repos, open PRs, branches in flight): before planning, look at open
+  PRs and recent branches that touch the same area and say so. Shared files (team `AGENTS.md`, CI,
+  configs) change only with "ok".
+- Older kits (plumb, fullstack-skills-kit, notes pointing to a vault) never override these rules: where
+  they disagree (tests first, tests for a typo, rerun everything), this file wins and `project-setup`
+  migrates the old text.
 - Business rules and behavior change only with an explicit request or "ok".
 
 ## Spend context like money
@@ -55,8 +64,13 @@ snapshots on disk instead of in context.
 ## Verify without waste
 - "Done" needs evidence from the closest channel to the user: browser > real API > integration >
   unit. Type checks, lint and unit tests are checks, not proof.
+- Proof is proportional to the lane: Direct → look at the changed thing (one URL, one command); Small →
+  each criterion once; Spec → every criterion, the negatives and the critical journeys it touches.
 - While working, run only what you touched. The full suite runs once, at the end (or CI runs it).
   Never rerun the same check on unchanged code.
+- Where the app runs against real data (`AGENTS.md` → Environments), agents never create, change or
+  delete data there and never capture personal data in evidence; use the test environment and the
+  login route that file names. Credentials are never read, printed or typed into files.
 - No fake data, mocks or hardcoded values to make something look like it works.
 
 ## Gates: nothing leaves the machine without "ok"
@@ -87,10 +101,14 @@ decided by the task graph and by the machine's free memory and CPU, measured rig
 Goal: <one sentence>        Criteria: <IDs, or the list for Small work>
 Read first: <spec section, files:lines, code-explorer answers already gathered>
 Do not touch: <scope fence>  Done when: <observable result>
+Git: <worktree + branch; subagents may commit there>  Fixed: <interfaces and migration numbers the spec reserved>
 ```
+Subagents never merge, rebase, push, switch branches or touch another worktree. After every wave the
+main session checks `git status`, `git log` and the worktree list against what the agents reported, and
+stops the processes it started (dev servers, containers, browsers) when the task ends.
 A subagent works from the packet. Missing something it needs → at most 3 targeted searches, then it
 returns the gap under "Needs a decision" instead of exploring wide. Subagents never run the full suite.
-Parallel agents get disjoint files.
+Parallel agents get disjoint files, each in its own git worktree and branch.
 
 **Reply contract**, the same for every agent, so results stay consistent and can be merged:
 ```
@@ -108,9 +126,16 @@ The loop: **capture → ledger → promote → consolidate.**
   including every agent's `Learned`, goes through `project-learning` once, at the end of the task, as
   one batched proposal. Nothing durable → no ceremony.
 - Ledger: one occurrence → `.claude/rules/_candidates.md`. Promote on the second, or at once when the
-  owner orders it.
-- Consolidate: after a delivery that touched structure, every ~10 tasks, when `AGENTS.md` passes 150
-  lines or two rules disagree → suggest `knowledge-consolidation` in one line.
+  owner orders it. Scope matters: owner-wide → owner profile; one organization or client (language,
+  commit style, tools) → `owner-profile` section "By organization", never promoted to all projects;
+  one repo → the repo.
+- Consolidate when any of these is true: `AGENTS.md` → Health shows 10 learning batches since the last
+  consolidation, `AGENTS.md` passes 150 lines, two rules disagree, or a delivery touched structure →
+  suggest `knowledge-consolidation` in one line.
+- Friction caused by the kit itself (a rule that fits no real case, a skill that over-triggers) →
+  one line in `~/.claude/fsk-feedback.md`; the owner takes it to the kit's repo.
+- Follow-ups (what was left out, technical debt, reviewer suggestions) go to the destination that
+  `AGENTS.md` → Delivery flow names (file, issues or tracker); never only to the chat.
 - How the owner works across projects lives in `owner-profile.md`; a project rule wins inside a project.
 - Long session, or about to switch session or machine → suggest `/fsk:handoff`.
 
@@ -118,6 +143,9 @@ The loop: **capture → ledger → promote → consolidate.**
 Reply shape comes from `i-have-adhd.md`. Plain words; explain a technical term the first time. Say
 "did", "could not", "did not test". Do not narrate tools or paste logs. Files you write follow the
 repository's language.
+
+Prose in Portuguese or any non-English language reads like a native wrote it: no calques, no
+translated idioms. The humanizer's principles apply; its word lists are English.
 
 Final report of a change, one short line per field, empty fields omitted:
 ```

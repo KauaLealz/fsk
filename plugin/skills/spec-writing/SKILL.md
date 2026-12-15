@@ -26,7 +26,7 @@ Template and readiness gate: `references/spec.md`. Interview: `references/interv
 5. **Write the spec** in the place `AGENTS.md` names (default `.claude/specs/<slug>/spec.md`): why,
    decisions with sources, stories and EARS criteria, design, files, tasks with dependencies, waves and
    agents, QA scenarios, done-when, delivery, sweep.
-6. **Run the readiness gate** in `references/spec.md`. Any failure → fix it or back to step 3.
+6. **Run the readiness gate:** `node ${CLAUDE_PLUGIN_ROOT}/skills/spec-writing/scripts/check-spec.mjs <spec.md>` checks open questions, decision sources, EARS, task and scenario coverage, done-when and base branch; then walk the judgment items in `references/spec.md` yourself. Any failure → fix it or back to step 3.
 7. **Show the whole spec and get "ok".** Never chain into the build on your own.
 8. **Close:** decisions that hold beyond this work go to `project-learning` with the agreement.
 
@@ -41,6 +41,10 @@ Template and readiness gate: `references/spec.md`. Interview: `references/interv
 | Bug | Section 4 holds the reproduction and the expected behavior; tasks start with `bug-diagnosis` |
 | Spike | The question to answer, a time box, a throwaway prototype outside the main branch |
 | Small lane | Short form from `references/spec.md`, in the chat, still with "ok" |
+
+## Big and cross-repo work
+- **Epic:** more than one slice that ships alone → `.claude/specs/_epic-<name>.md` lists the slices in order with links and state; each slice is a spec. Plan in detail only the next one.
+- **Several repos:** one spec, kept in the repo that owns the contract, with Design → Across repos (contract, order of delivery) and tasks tagged by repo. Each repo's tasks get their own branch there. A repo not reachable from here → the contract section is the hand-off.
 
 ## Brakes
 Facts you discover; decisions belong to the owner. A business rule sourced only from code is a defect.

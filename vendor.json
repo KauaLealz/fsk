@@ -7,7 +7,8 @@
       "path": "plugin/skills/impeccable",
       "commit": "0e59f0d",
       "license": "Apache-2.0",
-      "dest": "plugin/skills/impeccable"
+      "dest": "plugin/skills/impeccable",
+      "modified": "description: not for tiny style or copy edits"
     },
     {
       "name": "untangle-codebase",
@@ -34,7 +35,8 @@
       "commit": "984d501",
       "license": "MIT",
       "dest": "plugin/skills/find-docs",
-      "requires": "npx ctx7@latest (network: context7.com)"
+      "requires": "npx ctx7@latest (network: context7.com)",
+      "modified": "frontmatter description: triggers only when the API may not be current, not on every library mention"
     },
     {
       "name": "skill-creator",

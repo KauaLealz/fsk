@@ -30,10 +30,14 @@ Path-scoped rules load by themselves when you open matching files.
    boundary, authorize on the server, secrets from the environment, idempotent anything that charges or
    sends.
 5. UI follows `DESIGN.md`, existing components and tokens, with empty, loading, error and permission
-   states. A visual or UX choice nobody made → Needs a decision (product-designer).
+   states, keyboard and focus, a readable layout at the supported breakpoints. That is the quality bar
+   for every screen you build, developer-facing ones included. A visual or UX choice nobody made →
+   Needs a decision (product-designer). Spec-lane screens get a `critique` from product-designer
+   before review.
 6. Prove each criterion you own: browser for what the user sees (`playwright-cli`), real requests for
    APIs, apply-and-revert for migrations. Run only the tests you touched.
-7. Commit locally by intent only if the packet says so; never push.
+7. Commit locally by intent in the worktree and branch the packet names. Never merge, rebase, push or
+   switch branches; migration numbers and interfaces come from the packet's `Fixed` line.
 
 ## Context budget
 Read line ranges, not files. A library API you are not sure of → `find-docs` once, not trial and error.

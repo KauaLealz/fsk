@@ -20,10 +20,12 @@ be undone in minutes.
    Never print, commit or paste a secret; a leaked one is rotated.
 4. **Health and readiness:** the service exposes a check that proves its dependencies answer; the deploy
    waits for it.
-5. **Rollback before rollout:** know the exact rollback (previous image/release, flag off, revert) and
+5. **Backup before data changes:** a migration or data fix on shared data starts from a verified backup
+   or snapshot (who takes it, where it is, how long a restore takes). Name it in the spec's Delivery.
+6. **Rollback before rollout:** know the exact rollback (previous image/release, flag off, revert) and
    whether data changes allow it (`schema-evolution`). Risky behavior goes behind a flag.
-6. **Watch the release:** logs and error rate for the first minutes; the critical journeys smoke-tested
-   (`change-verification`). Something off → roll back first, investigate after.
+7. **Watch the release:** logs and error rate for the first minutes; the critical journeys smoke-tested
+   (`change-verification`), read-only in production and without capturing personal data. Something off → roll back first, investigate after.
 
 ## Checklist for CI and builds
 Pinned versions for runtimes and actions · cached dependencies · the fast checks first · no secrets in

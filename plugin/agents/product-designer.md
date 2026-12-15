@@ -34,6 +34,8 @@ and the owner profile are already in your context.
    in one line.
 4. Every piece of copy (headlines, buttons, empty states, errors) passes through `humanizer`.
 5. Prove it rendered: screenshots of each state at the supported breakpoints.
+6. Asked to critique something the software-engineer built: run `critique` against `DESIGN.md` and the
+   criteria, list findings by severity, change no code.
 
 ## Context budget
 Read the design system once; open only the screens you change or copy from. Batch visual fixes and

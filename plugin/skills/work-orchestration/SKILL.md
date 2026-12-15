@@ -19,31 +19,31 @@ slower than two.
    | Small or Direct work; a task under ~15 minutes; tasks that share files | Inline, in the main session |
    | A big slice whose exploration would flood the main context; blind QA; independent review | One subagent |
    | 2+ tasks in a wave with disjoint files, no shared state (same migration, same config) and each big enough to pay its start-up cost | Parallel subagents, if resources allow |
-3. **Measure the machine right before the wave** (one command, read only the numbers):
-   | OS | Command |
-   |---|---|
-   | Linux | `nproc; free -m; cat /proc/loadavg` |
-   | macOS | `sysctl -n hw.ncpu hw.memsize; memory_pressure \| tail -1; sysctl -n vm.loadavg` |
-   | Windows | `powershell -c "(Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors; (Get-CimInstance Win32_OperatingSystem) \| Select FreePhysicalMemory; (Get-CimInstance Win32_Processor).LoadPercentage"` |
-   Also note what is already running that the agents will need (dev server, database container, browser).
-4. **Decide how many run at once:**
-   - Stop and run sequentially when: free memory < 2 GB, swap is in use and growing, macOS memory
-     pressure is not "normal", or the 1-minute load is above the number of cores.
-   - Otherwise at most `min(tasks in the wave, cores ÷ 2, free GB ÷ cost per agent)`, where cost per
-     agent is ~1 GB for code-only work and ~2–3 GB when it starts a browser or the app; never more than 4.
-   - Builders run in parallel; browser verification runs one at a time against a single running app.
-     Only one instance of the app, the database and the browser per machine; agents share them.
-5. **Launch with packets** (core rules: Goal, Criteria, Read first, Do not touch, Done when). Parallel
-   agents get disjoint files; when they must run the app at the same time, use git worktrees and
-   distinct ports, or do not parallelize.
-6. **Between waves:** merge results, update task state in the spec, collect `Learned`, measure again.
-   A failed task blocks only its dependents.
+3. **Measure the machine right before the wave** with the script (it reads *available* memory, not
+   "free", which Linux keeps low on purpose): `node ${CLAUDE_PLUGIN_ROOT}/skills/work-orchestration/scripts/probe.mjs --tasks <n in the wave> --agent-gb <1 code-only | 3 with browser or app>`.
+   It prints cores, available GB, swap, load and a verdict (`sequential` or `parallel xN`) with the
+   reasons. Also note what is already running that the agents will need (dev server, database
+   container, browser). Script fails → sequential.
+4. **Decide how many run at once:** the verdict is the ceiling (never more than 4). Sequential when
+   available memory < 2 GB, swap is growing, macOS memory pressure is not normal, or load is above the
+   cores. Builders run in parallel; browser verification runs one at a time against a single running
+   app. One app, one database and one browser per machine; agents share them.
+5. **Give each parallel agent its own worktree and branch.** Two agents in one working tree break each
+   other's builds, and any shared file (migrations, lockfiles, generated code, config) is a conflict.
+   `git worktree add ../<repo>-<task> -b <type>/<slug>-<task>`, distinct ports when they run the app.
+   The spec reserves migration numbers and fixes shared interfaces before the wave (packet field
+   `Fixed`). Packets carry the `Git:` line from the core rules: commit in the worktree, never merge,
+   rebase, push or switch branches. Cannot isolate → do not parallelize.
+6. **Between waves:** check the git state against what the agents reported (`git status`, `git log`,
+   `git worktree list`: nothing merged, nothing pushed, nothing on the wrong branch), merge the task
+   branches yourself in order, update task state in the spec (`spec-execution`), collect `Learned`,
+   measure again. A failed task blocks only its dependents. Stop the processes the agents left running.
 7. **Say the plan in one line** before launching: "Wave 1: T1 and T2 in parallel (16 GB free, 8 cores),
    T3 inline after."
 
 ## Brakes
 Never launch a subagent for what one search or one edit solves. Never parallelize tasks that touch the
-same file or the same migration. Never run two full suites or two browsers at the same time. Resources
+same file, the same migration or the same working tree. Never run two full suites or two browsers at the same time. Resources
 unknown (command failed) → sequential.
 
 ## Output · Done when

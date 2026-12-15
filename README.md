@@ -108,7 +108,7 @@ preloaded; the rest load on demand.
 | `qa-engineer` | Blind verification against the criteria | change-verification · playwright-cli | test-strategy · bug-diagnosis |
 | `code-reviewer` | Read-only review against spec and rules | code-review | architecture-decisions · schema-evolution · find-docs |
 
-The main session keeps `spec-writing`, `work-orchestration`, `change-delivery`, `project-learning`,
+The main session keeps `spec-writing`, `spec-execution`, `project-bootstrap`, `work-orchestration`, `change-delivery`, `project-learning`,
 `knowledge-consolidation`, `global-setup`, `project-setup`, `prune-tests`, `untangle-codebase`, and the
 commands `/fsk:handoff` and `/fsk:zoom-out`.
 
@@ -123,8 +123,10 @@ skills keep their original names so you recognize them and can update them.
 | `project-setup` | Once per project; read-only on existing code until "ok"; offers the health pass |
 | `project-learning` | Automatically, when something durable shows up; writes only with "ok" |
 | `context-economy` | Before reading code or calling an MCP server |
-| `spec-writing` | Before any non-Direct work: the spec that becomes the oracle |
-| `work-orchestration` | Before launching subagents: inline, one, or parallel waves, by free resources |
+| `spec-writing` | Before any non-Direct work: the spec that becomes the oracle (readiness checked by a script) |
+| `spec-execution` | After the spec's "ok": task state, commits, resume, fix loop (2 rounds), follow-ups |
+| `project-bootstrap` | A new product from zero: product, stack decision, first slice deployed |
+| `work-orchestration` | Before launching subagents: inline, one, or parallel waves in worktrees, by available memory (a script measures it) |
 | `knowledge-consolidation` | After structural deliveries, every ~10 tasks, or when the base grows |
 | `test-strategy` | Writing, planning or running tests |
 | `change-verification` | Closing any change: browser > API > integration |

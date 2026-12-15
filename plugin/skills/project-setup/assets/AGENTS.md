@@ -24,6 +24,16 @@
 |---|---|---|---|
 | <domain> | `<path>` | `<path>`, `<path>` | `<path>` |
 
+## Environments
+Where the app runs and what an agent may do there. Real data = agents never write, never capture personal data.
+| Environment | URL / how to reach | Data | Agents may |
+|---|---|---|---|
+| local | `<url>` | <seed | real data via X!> | <everything | read only> |
+| staging | `<url>` | <test> | <deploy only with ok> |
+| production | `<url>` | real | <read-only checks after a deploy, with ok> |
+- Test login: <the sanctioned route, e.g. seed user created by `<cmd>`; never a credential in a file>
+- Evidence is kept in `<path>`, outside git, without personal data.
+
 ## Tools
 - Browser proof: <`playwright-cli` | `npx playwright cli` | none: API + manual script>
 - Library docs: <`npx ctx7@latest` | none>
@@ -39,6 +49,7 @@ One line per rule and how-to, so agents know what exists without loading it. Kep
 
 ## Health
 - Tests pruned: <date | never | declined> · Codebase untangled: <date | never | declined> · Knowledge consolidated: <date>
+- Learning batches since last consolidation: 0 (consolidate at 10)
 
 ## Do not read
 <Generated code, vendored code, lockfiles, build output, large fixtures.>
@@ -48,6 +59,8 @@ One line per rule and how-to, so agents know what exists without loading it. Kep
 
 ## Delivery flow
 - Branch: `<type>/<slug>` from `<base>` · Merge: <squash|merge> by <who>
+- After merge: <deploy trigger and who watches> · Smoke: <critical journeys in production> · Migrations: <backup before; who applies>
+- Follow-ups go to: <`docs/follow-ups.md` | GitHub issues | tracker>
 - Commits: <convention, with an example from git log>
 - PR: <template path or format> · Specs live in `<path>`
 
