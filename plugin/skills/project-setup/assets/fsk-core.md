@@ -9,6 +9,9 @@ Installed next to this file and always on too, each the single owner of its topi
 - `karpathy-guidelines.md`: think before coding, simplicity first, surgical changes, verifiable goals.
 - `ponytail.md`: the smallest complete change and the laziness ladder.
 - `i-have-adhd.md`: how every reply is shaped.
+And one global skill, `humanizer` (in `~/.claude/skills/`): prose a person will read outside this chat
+(PR descriptions, docs, release notes, UI copy, emails, user-facing messages) goes through it before it
+is shown or written. Code, commands and data are never touched by it.
 This file adds only what they do not cover. On tests, `test-strategy` decides whether a test exists and
 at which level; their testing examples follow it.
 

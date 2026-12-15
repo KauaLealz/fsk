@@ -24,7 +24,9 @@ Layout it produces: `references/project-layout.md`. Templates: `assets/`.
    | `assets/global/karpathy-guidelines.md` | `~/.claude/rules/karpathy-guidelines.md` |
    | `assets/global/ponytail.md` | `~/.claude/rules/ponytail.md` |
    | `assets/global/i-have-adhd.md` | `~/.claude/rules/i-have-adhd.md` |
-   Sources live in `${CLAUDE_PLUGIN_ROOT}/skills/project-setup/`. Compare the first-line marker of each;
+   One global skill goes to `~/.claude/skills/`, available in every session and preloadable by agents:
+   `assets/global-skills/humanizer/` → `~/.claude/skills/humanizer/` (both files).
+   Sources live in `${CLAUDE_PLUGIN_ROOT}/skills/project-setup/`. Compare each with what is installed;
    missing or different → list them in one line and copy with one "ok". Never edit them in place;
    personal preferences go to `~/.claude/rules/<topic>.md`. If the owner also installed the upstream
    Ponytail or I-Have-ADHD plugins, say once that the rules now duplicate them and suggest disabling one.

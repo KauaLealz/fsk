@@ -23,7 +23,8 @@ without "ok".
 5. **Base up to date:** bring in the base branch if it moved and rerun the targeted checks.
 6. **PR body** in the repo's template, else: what changed (product language) · why · how it was proven
    (evidence, screenshots for visual work) · risk and rollback · where to look · follow-ups and
-   shortcuts. Over ~400 changed lines of behavior → propose stacked PRs.
+   shortcuts. Over ~400 changed lines of behavior → propose stacked PRs. Pass the body through
+   `humanizer` before showing it.
 7. **Ask once:** "Push branch X and open the PR to Y?" Push, PR and merge only after "ok".
 8. **After the PR:** red CI → `bug-diagnosis`; review comments → answer and fix in the same PR; after
    merge and with "ok", remove the local branch or worktree.

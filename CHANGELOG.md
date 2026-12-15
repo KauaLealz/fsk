@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 · 2026-12-15
+
+- `humanizer` (blader/humanizer, MIT, pinned) installed globally in `~/.claude/skills/` by
+  `/fsk:project-setup`; preloaded by `product-designer`; PR bodies pass through it.
+
 ## 0.3.0 · 2026-12-15
 
 - Agents: `software-engineer` (frontend + backend + database) replaces the backend, frontend and

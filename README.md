@@ -37,6 +37,10 @@ The first run installs the global rules in `~/.claude/rules/` (one "ok"):
 | `ponytail.md` | The smallest complete change; the laziness ladder |
 | `i-have-adhd.md` | How every reply is shaped: action first, numbered steps, no tangents |
 
+It also installs one global skill, [humanizer](https://github.com/blader/humanizer), in
+`~/.claude/skills/humanizer/`: any prose a person reads outside the chat (PR descriptions, docs, release
+notes, UI copy, emails) goes through it.
+
 Rules in `~/.claude/rules/` load in every session and in every subagent, so every agent that writes code
 or tests works under them without preloading anything. Running setup again audits drift and changes
 nothing that is still true.
@@ -62,7 +66,7 @@ picks the agent from its description. You can also call one: `@agent-fsk:softwar
 | Agent | Does | Skills attached |
 |---|---|---|
 | `software-engineer` | Frontend, backend and database: screens, endpoints, services, schema, migrations | context-economy · architecture-decisions · schema-evolution · test-strategy · bug-diagnosis |
-| `product-designer` | UI, UX, visual design, design system | impeccable · context-economy |
+| `product-designer` | UI, UX, visual design, design system | impeccable · context-economy · humanizer |
 | `devops-engineer` | CI, containers, environments, deploy config, observability | context-economy · release-safety · architecture-decisions · bug-diagnosis |
 | `qa-engineer` | Blind verification against the criteria | change-verification · test-strategy |
 | `code-reviewer` | Read-only review against spec and rules | code-review · architecture-decisions |
@@ -104,6 +108,7 @@ the top of each global rule.
 | i-have-adhd | ayghri/i-have-adhd | MIT | Global rule |
 | impeccable | pbakaus/impeccable | Apache-2.0 | Skill (without its hooks and agents; reviewer steps run inline) |
 | untangle-codebase | caldoai/skills (Maze) | MIT | Skill |
+| humanizer | blader/humanizer | MIT | Global skill in `~/.claude/skills/` |
 
 Impeccable downloads its engine from GitHub releases on first use; without it, it reads `PRODUCT.md` and
 `DESIGN.md` directly.

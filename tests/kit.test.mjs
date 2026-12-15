@@ -11,7 +11,8 @@ const pluginDir = join(root, 'plugin');
 const manifest = JSON.parse(readFileSync(join(pluginDir, '.claude-plugin/plugin.json'), 'utf8'));
 const prefix = manifest.name;
 const vendorPath = join(root, 'vendor.json');
-const vendor = existsSync(vendorPath) ? JSON.parse(readFileSync(vendorPath, 'utf8')) : { skills: [], globalRules: [] };
+const vendor = { skills: [], globalRules: [], globalSkills: [], ...(existsSync(vendorPath) ? JSON.parse(readFileSync(vendorPath, 'utf8')) : {}) };
+const globalSkills = new Set(vendor.globalSkills.map((g) => g.name));
 const vendored = new Set(vendor.skills.map((v) => v.name));
 
 // object-practice for skills, area-role for agents: exactly two lowercase words.
@@ -73,6 +74,7 @@ test('agents follow area-role naming and attach existing, preloadable skills', (
     assert.ok(/Do not use/.test(a.data.description), `${a.file}: description must say when not to use`);
     assert.ok(Array.isArray(a.data.skills) && a.data.skills.length > 0, `${a.file}: needs attached skills`);
     for (const ref of a.data.skills) {
+      if (globalSkills.has(ref)) { assert.ok(a.body.includes(`\`${ref}\``), `${a.file}: explain when to use ${ref}`); continue; }
       const [p, name] = ref.split(':');
       assert.equal(p, prefix, `${a.file}: skill ${ref} must be namespaced ${prefix}:`);
       const skill = byName.get(name);
@@ -113,6 +115,11 @@ test('vendored content is pinned, present and licensed', () => {
     assert.ok(/^[0-9a-f]{7,40}$/.test(v.commit), `${v.name}: pin a commit`);
     assert.ok(existsSync(join(root, v.dest, 'SKILL.md')), `${v.name}: missing SKILL.md`);
     assert.ok(existsSync(join(root, v.dest, 'LICENSE')), `${v.name}: missing LICENSE`);
+  }
+  for (const g of vendor.globalSkills) {
+    assert.ok(/^[0-9a-f]{7,40}$/.test(g.commit), `${g.name}: pin a commit`);
+    assert.ok(existsSync(join(root, g.dest, 'SKILL.md')), `${g.name}: missing SKILL.md`);
+    assert.ok(existsSync(join(root, g.dest, 'LICENSE')), `${g.name}: missing LICENSE`);
   }
   for (const r of vendor.globalRules) {
     const text = readFileSync(join(root, r.dest), 'utf8');

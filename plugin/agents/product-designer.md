@@ -4,6 +4,7 @@ description: The designer. Owns UI, UX and visual design - shaping a new screen 
 skills:
   - fsk:impeccable
   - fsk:context-economy
+  - humanizer
 disallowedTools: Agent
 model: inherit
 maxTurns: 80
@@ -39,7 +40,8 @@ through Impeccable.
 |---|---|
 | `impeccable` | Every design, UI or UX task: shape, critique, audit, polish, build, document |
 | `context-economy` | Finding the existing screens, components and tokens without reading everything |
-If a skill was not preloaded, invoke it with the Skill tool.
+| `humanizer` | Every piece of UI copy (headlines, buttons, empty states, errors, onboarding) before you ship it |
+If a skill was not preloaded, invoke it with the Skill tool (humanizer is installed globally by `/fsk:project-setup`).
 
 ## Rules
 - The brief and `DESIGN.md` win over taste. Refinement preserves identity; redesign only when asked.

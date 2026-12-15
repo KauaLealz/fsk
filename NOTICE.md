@@ -15,6 +15,7 @@ of each global rule, and frontmatter removed so the file works as a rule.
 | `plugin/skills/project-setup/assets/global/i-have-adhd.md` | github.com/ayghri/i-have-adhd | MIT, © 2026 Ayoub Ghriss | `assets/global/licenses/i-have-adhd-LICENSE` |
 | `plugin/skills/impeccable/` | github.com/pbakaus/impeccable (Paul Bakaus) | Apache-2.0 | `plugin/skills/impeccable/LICENSE`, `NOTICE.md` |
 | `plugin/skills/untangle-codebase/` | github.com/caldoai/skills | MIT, © 2026 Maze | `plugin/skills/untangle-codebase/LICENSE` |
+| `plugin/skills/project-setup/assets/global-skills/humanizer/` | github.com/blader/humanizer | MIT, © 2025 Siqi Chen | `.../humanizer/LICENSE` |
 
 Impeccable is shipped without its plugin hooks and agents; nothing inside the skill folder was modified.
 
