@@ -1,4 +1,4 @@
-<!-- i-have-adhd · vendored by fsk from github.com/ayghri/i-have-adhd@658a9d0 · MIT · installed by /fsk:project-setup, do not edit here -->
+<!-- i-have-adhd · vendored by fsk from github.com/ayghri/i-have-adhd@658a9d0 · MIT · installed by /fsk:global-setup, do not edit here -->
 
 > fsk: always on as a rule. Say "stop adhd mode" to pause it for a session.
 

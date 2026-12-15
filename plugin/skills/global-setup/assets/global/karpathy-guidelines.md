@@ -1,4 +1,4 @@
-<!-- karpathy-guidelines · vendored by fsk from github.com/forrestchang/andrej-karpathy-skills@2c60614 · MIT · installed by /fsk:project-setup, do not edit here -->
+<!-- karpathy-guidelines · vendored by fsk from github.com/forrestchang/andrej-karpathy-skills@2c60614 · MIT · installed by /fsk:global-setup, do not edit here -->
 
 > fsk: always on for every session and subagent. Where this file talks about tests, fsk's `test-strategy` decides whether a test exists and at which level.
 

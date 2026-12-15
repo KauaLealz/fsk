@@ -99,7 +99,7 @@ test('every reference a skill points to exists', () => {
 });
 
 test('core rules list every agent', (t) => {
-  const core = join(pluginDir, 'skills/project-setup/assets/fsk-core.md');
+  const core = join(pluginDir, 'skills/global-setup/assets/fsk-core.md');
   if (!existsSync(core)) return t.skip('this kit has no always-on core rules');
   const text = readFileSync(core, 'utf8');
   for (const a of agents) assert.ok(text.includes(`${prefix}:${a.file}`), `core rules do not route to ${a.file}`);

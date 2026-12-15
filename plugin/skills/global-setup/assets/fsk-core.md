@@ -1,9 +1,9 @@
-<!-- fsk-core v0.3.0 · installed by /fsk:project-setup · edit through the kit, not here -->
+<!-- fsk-core v0.3.0 · installed by /fsk:global-setup · edit through the kit, not here -->
 # fsk core: how to work in any project
 
 Always on, in every session and every subagent. The fsk skills and agents assume these rules and never
 repeat them. Read the project's `AGENTS.md` before acting; it is the map. No `AGENTS.md` in a repo with
-code → suggest `/fsk:project-setup` in one line and carry on.
+code → suggest `/fsk:project-setup` in one line and carry on. Machine-wide pieces: `/fsk:global-setup`.
 
 Installed next to this file and always on too, each the single owner of its topic:
 - `karpathy-guidelines.md`: think before coding, simplicity first, surgical changes, verifiable goals.
@@ -76,8 +76,8 @@ work is real and isolation pays; a Direct or Small change is faster done here.
 | `fsk:qa-engineer` | Verify finished work against the acceptance criteria, blind to the implementation |
 | `fsk:code-reviewer` | Review a diff against the spec and the repo rules; reports only |
 Design before code when a screen's look or flow is undecided: product-designer shapes it, the
-software-engineer builds it. `/fsk:untangle-codebase` is a deliberate, owner-started refactor of the
-whole codebase for agents; never start it on your own.
+software-engineer builds it. `prune-tests` and `untangle-codebase` change a whole codebase: they run only when
+the owner asks or accepts them in `project-setup`'s health pass, never on your own.
 
 **Before launching any subagent, use `work-orchestration`:** inline, one subagent or parallel waves is
 decided by the task graph and by the machine's free memory and CPU, measured right before each wave.

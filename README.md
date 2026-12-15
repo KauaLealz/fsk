@@ -22,13 +22,15 @@ In Claude Code:
 
 From a shell: `claude plugin install fsk --marketplace KauaLealz/fsk`.
 
-Then, once per project:
+Then two setups, each with its own scope. Either one calls the other when needed:
 
-```
-/fsk:project-setup
-```
+| Command | Scope | Does |
+|---|---|---|
+| `/fsk:global-setup` | This machine (`~/.claude`, global tools) | Global rules, owner profile, humanizer, tool checks, personal safety permissions; offers `project-setup` when run inside a repo |
+| `/fsk:project-setup` | One repository | Calls `global-setup` if the machine is missing or outdated; writes the knowledge base; on existing code offers the health pass: `prune-tests` → `untangle-codebase` → `knowledge-consolidation` |
 
-The first run installs the global rules in `~/.claude/rules/` (one "ok"):
+Usually you only run `/fsk:project-setup` in each repo. The global rules it makes sure exist in
+`~/.claude/rules/` (one "ok"):
 
 | File | Owns |
 |---|---|
@@ -107,8 +109,8 @@ preloaded; the rest load on demand.
 | `code-reviewer` | Read-only review against spec and rules | code-review | architecture-decisions · schema-evolution · find-docs |
 
 The main session keeps `spec-writing`, `work-orchestration`, `change-delivery`, `project-learning`,
-`knowledge-consolidation`, `project-setup`, and the commands `/fsk:handoff`, `/fsk:zoom-out`,
-`/fsk:untangle-codebase`.
+`knowledge-consolidation`, `global-setup`, `project-setup`, `prune-tests`, `untangle-codebase`, and the
+commands `/fsk:handoff` and `/fsk:zoom-out`.
 
 ## Skills
 
@@ -117,7 +119,8 @@ skills keep their original names so you recognize them and can update them.
 
 | Skill | When |
 |---|---|
-| `project-setup` | You run it once per project; read-only on existing code |
+| `global-setup` | Once per machine and after kit updates (project-setup calls it when needed) |
+| `project-setup` | Once per project; read-only on existing code until "ok"; offers the health pass |
 | `project-learning` | Automatically, when something durable shows up; writes only with "ok" |
 | `context-economy` | Before reading code or calling an MCP server |
 | `spec-writing` | Before any non-Direct work: the spec that becomes the oracle |
@@ -132,7 +135,8 @@ skills keep their original names so you recognize them and can update them.
 | `release-safety` | Build, CI, environments, deploy |
 | `change-delivery` | Commits, branch, PR, in the team's format |
 | `impeccable` (upstream) | Design: shape, critique, audit, polish, typeset, layout, animate, design system |
-| `untangle-codebase` (upstream) | You run it: a full refactor so agents read less and break less |
+| `prune-tests` (upstream) | Health pass step 1, or when you ask: deletes tests that guard no behavior |
+| `untangle-codebase` (upstream) | Health pass step 2, or when you ask: a full refactor so agents read less and break less |
 | `playwright-cli` (upstream) | Driving the browser for proof; snapshots stay on disk |
 | `find-docs` (upstream, Context7) | Current library and framework docs instead of memory |
 | `skill-creator` (upstream) | Building how-to skills during learning and consolidation |
@@ -141,8 +145,8 @@ skills keep their original names so you recognize them and can update them.
 
 ## Upstream content
 
-Pinned in `vendor.json`, shipped with their licenses, text unchanged apart from a one-line fsk note at
-the top of each global rule.
+Pinned in `vendor.json`, shipped with their licenses. Text unchanged apart from a one-line fsk note at
+the top of each global rule and the frontmatter adjustments listed in `vendor.json` → `modified`.
 
 | Name | Source | License | Ships as |
 |---|---|---|---|
@@ -150,7 +154,8 @@ the top of each global rule.
 | ponytail | DietrichGebert/ponytail | MIT | Global rule |
 | i-have-adhd | ayghri/i-have-adhd | MIT | Global rule |
 | impeccable | pbakaus/impeccable | Apache-2.0 | Skill (without its hooks and agents; reviewer steps run inline) |
-| untangle-codebase | caldoai/skills (Maze) | MIT | Skill |
+| untangle-codebase | caldoai/skills (Maze) | MIT | Skill (description adjusted so project-setup can run it after your "ok") |
+| prune-tests | caldoai/skills (Maze) | MIT | Skill (description adjusted: runs only when asked or accepted) |
 | humanizer | blader/humanizer | MIT | Global skill in `~/.claude/skills/` |
 | playwright-cli | microsoft/playwright-cli | Apache-2.0 | Skill (needs `npm i -g @playwright/cli` or a local Playwright) |
 | find-docs | upstash/context7 | MIT | Skill (runs `npx ctx7@latest`) |

@@ -46,7 +46,7 @@ check once, as Impeccable asks; do not screenshot after every tweak.
 | `humanizer` | preloaded | Every piece of UI copy before you ship it |
 | `context-economy` | on demand | Finding screens, components and tokens without reading everything |
 | `playwright-cli` | on demand | Capturing states when Impeccable's own capture is not available |
-Invoke on-demand skills with the Skill tool. `humanizer` is installed globally by `/fsk:project-setup`.
+Invoke on-demand skills with the Skill tool. `humanizer` is installed globally by `/fsk:global-setup`.
 
 ## Before you reply
 - Every state in the packet is designed and captured.

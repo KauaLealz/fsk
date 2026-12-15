@@ -37,6 +37,9 @@ One line per rule and how-to, so agents know what exists without loading it. Kep
 | `.claude/rules/<topic>.md` | <when> |
 | `how-to-<task>` | <when> |
 
+## Health
+- Tests pruned: <date | never | declined> · Codebase untangled: <date | never | declined> · Knowledge consolidated: <date>
+
 ## Do not read
 <Generated code, vendored code, lockfiles, build output, large fixtures.>
 

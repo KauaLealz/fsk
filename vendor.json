@@ -15,7 +15,8 @@
       "path": "skills/untangle-codebase",
       "commit": "d5b68da",
       "license": "MIT",
-      "dest": "plugin/skills/untangle-codebase"
+      "dest": "plugin/skills/untangle-codebase",
+      "modified": "frontmatter: model-invocable so project-setup can run it after the owner's ok; description says when"
     },
     {
       "name": "playwright-cli",
@@ -59,6 +60,15 @@
       "license": "MIT",
       "dest": "plugin/skills/zoom-out",
       "note": "removed upstream in e112a6b; pinned at the last commit that had it"
+    },
+    {
+      "name": "prune-tests",
+      "repo": "caldoai/skills",
+      "path": "skills/prune-tests",
+      "commit": "d5b68da",
+      "license": "MIT",
+      "dest": "plugin/skills/prune-tests",
+      "modified": "frontmatter description: runs only when the owner asks or project-setup offers it"
     }
   ],
   "globalRules": [
@@ -68,7 +78,7 @@
       "path": "skills/karpathy-guidelines/SKILL.md",
       "commit": "2c60614",
       "license": "MIT",
-      "dest": "plugin/skills/project-setup/assets/global/karpathy-guidelines.md"
+      "dest": "plugin/skills/global-setup/assets/global/karpathy-guidelines.md"
     },
     {
       "name": "ponytail",
@@ -76,7 +86,7 @@
       "path": "skills/ponytail/SKILL.md",
       "commit": "c018488",
       "license": "MIT",
-      "dest": "plugin/skills/project-setup/assets/global/ponytail.md"
+      "dest": "plugin/skills/global-setup/assets/global/ponytail.md"
     },
     {
       "name": "i-have-adhd",
@@ -84,7 +94,7 @@
       "path": "skills/i-have-adhd/SKILL.md",
       "commit": "658a9d0",
       "license": "MIT",
-      "dest": "plugin/skills/project-setup/assets/global/i-have-adhd.md"
+      "dest": "plugin/skills/global-setup/assets/global/i-have-adhd.md"
     }
   ],
   "globalSkills": [
@@ -94,7 +104,7 @@
       "path": "SKILL.md",
       "commit": "a7d8ee0",
       "license": "MIT",
-      "dest": "plugin/skills/project-setup/assets/global-skills/humanizer",
+      "dest": "plugin/skills/global-setup/assets/global-skills/humanizer",
       "installTo": "~/.claude/skills/humanizer"
     }
   ]

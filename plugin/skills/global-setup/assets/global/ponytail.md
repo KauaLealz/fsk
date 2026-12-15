@@ -1,4 +1,4 @@
-<!-- ponytail · vendored by fsk from github.com/DietrichGebert/ponytail@c018488 · MIT · installed by /fsk:project-setup, do not edit here -->
+<!-- ponytail · vendored by fsk from github.com/DietrichGebert/ponytail@c018488 · MIT · installed by /fsk:global-setup, do not edit here -->
 
 > fsk: always on as a rule (no slash command). Switch level by saying "ponytail lite" or "ponytail ultra". The small test this file asks for follows fsk's `test-strategy` level order.
 

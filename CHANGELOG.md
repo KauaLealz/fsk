@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 · 2026-12-15
+
+- `global-setup` (machine scope): global rules, owner profile, humanizer, tool checks, personal safety
+  permissions; hands over to `project-setup`. Global assets moved under it.
+- `project-setup` (repo scope) calls `global-setup` when the machine is missing or outdated, and on
+  existing code offers the health pass: `prune-tests` → `untangle-codebase` → `knowledge-consolidation`,
+  each with its own "ok", branch and PR, guarded by the full suite and the critical journeys.
+- `prune-tests` (caldoai/skills, MIT) added; `AGENTS.md` gets a Health section.
+
 ## 0.4.0 · 2026-12-15
 
 - The spec is the oracle: open questions must be empty before code; decisions carry their source and

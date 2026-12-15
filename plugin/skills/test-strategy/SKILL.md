@@ -60,7 +60,8 @@ evidence and a ticket for the infra: an urgent hotfix, or a trivial change from 
 label, translation, color, spacing, comment, log, internal rename without contract change).
 
 ## Inherited suite
-No migration front. A coupled test you have to touch goes up a level and the old one is deleted in the
+No migration front during feature work; a whole-suite cleanup is `prune-tests`, run only from
+`project-setup`'s health pass or when the owner asks. A coupled test you have to touch goes up a level and the old one is deleted in the
 same commit. A fragile suite you will not touch: report it at the end and ask what to do.
 
 ## Output · Done when
