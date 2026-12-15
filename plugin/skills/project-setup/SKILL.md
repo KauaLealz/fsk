@@ -16,10 +16,18 @@ Layout it produces: `references/project-layout.md`. Templates: `assets/`.
 
 ## Protocol
 
-1. **Core rules (once per machine).** Compare `~/.claude/rules/fsk-core.md` with
-   `${CLAUDE_PLUGIN_ROOT}/skills/project-setup/assets/fsk-core.md` (first-line version marker).
-   Missing or older → show the one-line difference, copy it with "ok". Never edit it in place; local
-   preferences go to `~/.claude/rules/<topic>.md`.
+1. **Global rules (once per machine, and after a kit update).** Four files go to `~/.claude/rules/`, so
+   they are on in every session and every subagent:
+   | Source in the kit | Installed as |
+   |---|---|
+   | `assets/fsk-core.md` | `~/.claude/rules/fsk-core.md` |
+   | `assets/global/karpathy-guidelines.md` | `~/.claude/rules/karpathy-guidelines.md` |
+   | `assets/global/ponytail.md` | `~/.claude/rules/ponytail.md` |
+   | `assets/global/i-have-adhd.md` | `~/.claude/rules/i-have-adhd.md` |
+   Sources live in `${CLAUDE_PLUGIN_ROOT}/skills/project-setup/`. Compare the first-line marker of each;
+   missing or different → list them in one line and copy with one "ok". Never edit them in place;
+   personal preferences go to `~/.claude/rules/<topic>.md`. If the owner also installed the upstream
+   Ponytail or I-Have-ADHD plugins, say once that the rules now duplicate them and suggest disabling one.
 2. **Detect the mode.**
    - **New:** no product code yet.
    - **Existing:** code, no fsk files. Read-only until the owner says "ok" to write the knowledge base.

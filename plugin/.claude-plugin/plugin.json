@@ -1,8 +1,8 @@
 {
   "name": "fsk",
   "displayName": "fsk",
-  "version": "0.2.0",
-  "description": "Technology-agnostic engineering kit: role agents with attached skills, spec-driven flow, proof in the browser, and a project knowledge base that learns. Behavior lives in the kit; technique lives in each project.",
+  "version": "0.3.0",
+  "description": "Technology-agnostic engineering kit: developer, designer, DevOps, QA and reviewer agents with their skills attached; Karpathy, Ponytail and I-Have-ADHD always on; Impeccable for design; spec-driven flow with proof in the browser.",
   "author": {
     "name": "Kauã Leal",
     "url": "https://github.com/KauaLealz"
@@ -10,5 +10,16 @@
   "homepage": "https://github.com/KauaLealz/fsk",
   "repository": "https://github.com/KauaLealz/fsk",
   "license": "MIT",
-  "keywords": ["engineering", "spec-driven", "agents", "web", "technology-agnostic"]
+  "keywords": [
+    "engineering",
+    "spec-driven",
+    "agents",
+    "web",
+    "technology-agnostic"
+  ],
+  "network": {
+    "hosts": [
+      "github.com"
+    ]
+  }
 }

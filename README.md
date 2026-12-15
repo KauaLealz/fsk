@@ -1,7 +1,8 @@
 # fsk
 
-A technology-agnostic engineering kit for Claude Code. Seven role agents, each with the skills it needs
-attached, a spec-driven flow, proof in the browser, and a project knowledge base that gets sharper every
+A technology-agnostic engineering kit for Claude Code. Five agents (developer, designer, DevOps, QA,
+reviewer), each with its skills attached. Karpathy, Ponytail and I-Have-ADHD are always on, everywhere.
+A spec-driven flow with proof in the browser, and a project knowledge base that gets sharper every
 session.
 
 **The kit defines behavior, never technique.** Nothing in it knows your framework, database or host.
@@ -27,8 +28,18 @@ Then, once per project:
 /fsk:project-setup
 ```
 
-The first run also installs the always-on core rules in `~/.claude/rules/fsk-core.md`. Running it again
-audits drift and changes nothing that is still true.
+The first run installs the global rules in `~/.claude/rules/` (one "ok"):
+
+| File | Owns |
+|---|---|
+| `fsk-core.md` | Lanes by risk, gates, verification without waste, routing to agents, learning |
+| `karpathy-guidelines.md` | Think before coding, simplicity first, surgical changes, verifiable goals |
+| `ponytail.md` | The smallest complete change; the laziness ladder |
+| `i-have-adhd.md` | How every reply is shaped: action first, numbered steps, no tangents |
+
+Rules in `~/.claude/rules/` load in every session and in every subagent, so every agent that writes code
+or tests works under them without preloading anything. Running setup again audits drift and changes
+nothing that is still true.
 
 ## How work flows
 
@@ -39,33 +50,30 @@ The main session is the tech lead. It sizes every request and picks the lightest
 | Answer | "Where is the invoice total computed?" | An answer. No skill, no agent, no file |
 | Direct | "Make the save button green" | Changed, checked where the user sees it, one-line report |
 | Small | "Add a CPF filter to the client list" | 3–6 criteria in chat → build → verify |
-| Spec | "Let tenants share invoices with their accountant" | `spec-writing` → your "ok" → agents build → `qa-engineer` verifies → `code-reviewer` reviews → `change-delivery` asks before push/PR |
+| Spec | "Let tenants share invoices with their accountant" | `spec-writing` → your "ok" → `product-designer` shapes the screens if undecided → `software-engineer` builds → `qa-engineer` verifies → `code-reviewer` reviews → `change-delivery` asks before push/PR |
 
 Risk wins over size: a one-line change to a permission check is Spec.
-
-Always on, in every lane: smallest complete change, cheap navigation, only touched tests while working
-and the full suite once at the end, proof before "done", nothing leaves the machine without your "ok".
 
 ## Agents
 
 Each agent preloads its skills and says when to use each one. Delegation is native: the main session
-picks the agent from its description. You can also call one: `@agent-fsk:backend-engineer`.
+picks the agent from its description. You can also call one: `@agent-fsk:software-engineer`.
 
 | Agent | Does | Skills attached |
 |---|---|---|
-| `backend-engineer` | Endpoints, services, jobs, integrations | context-economy · architecture-decisions · test-strategy · bug-diagnosis |
-| `frontend-engineer` | Screens, components, state, forms | context-economy · interface-design · test-strategy · bug-diagnosis |
-| `database-engineer` | Schema, migrations, queries, data fixes | context-economy · schema-evolution · architecture-decisions |
-| `infra-engineer` | CI, containers, environments, deploy config, observability | context-economy · release-safety · architecture-decisions |
-| `ui-designer` | Visual direction, UX, states, design system | interface-design · context-economy |
+| `software-engineer` | Frontend, backend and database: screens, endpoints, services, schema, migrations | context-economy · architecture-decisions · schema-evolution · test-strategy · bug-diagnosis |
+| `product-designer` | UI, UX, visual design, design system | impeccable · context-economy |
+| `devops-engineer` | CI, containers, environments, deploy config, observability | context-economy · release-safety · architecture-decisions · bug-diagnosis |
 | `qa-engineer` | Blind verification against the criteria | change-verification · test-strategy |
 | `code-reviewer` | Read-only review against spec and rules | code-review · architecture-decisions |
 
-The main session keeps `spec-writing`, `change-delivery`, `project-learning` and `project-setup`.
+The main session keeps `spec-writing`, `change-delivery`, `project-learning`, `project-setup` and
+`untangle-codebase`.
 
 ## Skills
 
-Names follow one pattern: **object-practice**. Agents follow **area-role**.
+The kit's own skills follow one pattern: **object-practice**. Agents follow **area-role**. Upstream
+skills keep their original names so you recognize them and can update them.
 
 | Skill | When |
 |---|---|
@@ -78,10 +86,27 @@ Names follow one pattern: **object-practice**. Agents follow **area-role**.
 | `code-review` | Before your review and before delivery |
 | `bug-diagnosis` | Something broke |
 | `architecture-decisions` | A structural choice, a new dependency or module |
-| `interface-design` | Anything the user sees |
 | `schema-evolution` | Schema, data or query changes |
 | `release-safety` | Build, CI, environments, deploy |
 | `change-delivery` | Commits, branch, PR, in the team's format |
+| `impeccable` (upstream) | Design: shape, critique, audit, polish, typeset, layout, animate, design system |
+| `untangle-codebase` (upstream) | You run it: a full refactor so agents read less and break less |
+
+## Upstream content
+
+Pinned in `vendor.json`, shipped with their licenses, text unchanged apart from a one-line fsk note at
+the top of each global rule.
+
+| Name | Source | License | Ships as |
+|---|---|---|---|
+| karpathy-guidelines | forrestchang/andrej-karpathy-skills | MIT | Global rule |
+| ponytail | DietrichGebert/ponytail | MIT | Global rule |
+| i-have-adhd | ayghri/i-have-adhd | MIT | Global rule |
+| impeccable | pbakaus/impeccable | Apache-2.0 | Skill (without its hooks and agents; reviewer steps run inline) |
+| untangle-codebase | caldoai/skills (Maze) | MIT | Skill |
+
+Impeccable downloads its engine from GitHub releases on first use; without it, it reads `PRODUCT.md` and
+`DESIGN.md` directly.
 
 ## What setup writes in a project
 
@@ -101,11 +126,12 @@ node --test tests/*.test.mjs
 claude plugin validate ./plugin
 ```
 
-The tests enforce the naming pattern, agent → skill links, references and vendor neutrality.
+The tests enforce the naming pattern, agent → skill links, references, vendor neutrality of the kit's
+own skills, and pinned, licensed upstream content.
 
 ## Lineage
 
 Evolved from [fullstack-skills-kit](https://github.com/KauaLealz/fullstack-skills-kit) (its curated v1:
 project knowledge base, project learning, surgical testing). See `NOTICE.md`.
 
-MIT license.
+MIT license for the kit's own files; upstream files keep their licenses.

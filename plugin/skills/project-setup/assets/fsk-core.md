@@ -1,9 +1,16 @@
-<!-- fsk-core v0.2.0 · installed by /fsk:project-setup · edit through the kit, not here -->
+<!-- fsk-core v0.3.0 · installed by /fsk:project-setup · edit through the kit, not here -->
 # fsk core: how to work in any project
 
-Always on. The fsk skills and agents assume these rules and never repeat them. Read the project's
-`AGENTS.md` before acting; it is the map. No `AGENTS.md` in a repo with code → suggest
-`/fsk:project-setup` in one line and carry on.
+Always on, in every session and every subagent. The fsk skills and agents assume these rules and never
+repeat them. Read the project's `AGENTS.md` before acting; it is the map. No `AGENTS.md` in a repo with
+code → suggest `/fsk:project-setup` in one line and carry on.
+
+Installed next to this file and always on too, each the single owner of its topic:
+- `karpathy-guidelines.md`: think before coding, simplicity first, surgical changes, verifiable goals.
+- `ponytail.md`: the smallest complete change and the laziness ladder.
+- `i-have-adhd.md`: how every reply is shaped.
+This file adds only what they do not cover. On tests, `test-strategy` decides whether a test exists and
+at which level; their testing examples follow it.
 
 ## Size the work before doing it
 Pick the lightest lane that is safe. Say the lane in one line, then act.
@@ -16,17 +23,12 @@ Pick the lightest lane that is safe. Say the lane in one line, then act.
 Risk wins over size: a one-line change to a permission check is Spec. Work that grows changes lane at
 the next boundary, never silently.
 
-## Think, then change
-- Solve the problem behind the request, not its literal words. State assumptions. Facts you find out;
-  decisions you ask. Before asking, check what is already answered (AGENTS.md, rules, the spec).
+## Decide with the owner
+- Solve the problem behind the request, not its literal words. Facts you find out; decisions you ask.
+  Before asking, check what is already answered (AGENTS.md, rules, the spec).
 - Ask once, in one round, with a recommendation first. Never re-confirm what is decided.
-- Smallest complete change: does it need to exist? does it already exist? does the platform or an
-  installed dependency do it? Only then new code, the minimum. Minimal in solution, complete in reach.
-- Surgical: no reformatting, reordering or "while I'm here" edits. Never cut input validation,
-  authorization, data safety, secrets handling or accessibility to make a change smaller.
 - Follow the repo's patterns. A bad pattern: follow it and flag it once.
 - Business rules and behavior change only with an explicit request or "ok".
-- A shortcut is marked in code: `shortcut: <limit>, <when to evolve>`.
 
 ## Spend context like money
 Use `context-economy`: map first (AGENTS.md, rules, how-to skills), then search by name, then
@@ -51,13 +53,14 @@ The main session is the tech lead: it sizes, plans, delegates and delivers. Dele
 work is real and isolation pays; a Direct or Small change is faster done here.
 | Agent | Give it |
 |---|---|
-| `fsk:backend-engineer` | Server code: endpoints, services, jobs, integrations |
-| `fsk:frontend-engineer` | Client code: screens, components, state, forms |
-| `fsk:database-engineer` | Schema, migrations, queries, indexes, data fixes |
-| `fsk:infra-engineer` | Build, CI, containers, environments, deploy config, observability |
-| `fsk:ui-designer` | Layout, visual hierarchy, design tokens, UX of a flow |
+| `fsk:software-engineer` | Code across frontend, backend and database: screens, endpoints, services, schema, migrations |
+| `fsk:product-designer` | UI, UX and visual design: shape, critique, polish, design system (Impeccable) |
+| `fsk:devops-engineer` | Build, CI, containers, environments, deploy config, observability |
 | `fsk:qa-engineer` | Verify finished work against the acceptance criteria, blind to the implementation |
 | `fsk:code-reviewer` | Review a diff against the spec and the repo rules; reports only |
+Design before code when a screen's look or flow is undecided: product-designer shapes it, the
+software-engineer builds it. `/fsk:untangle-codebase` is a deliberate, owner-started refactor of the
+whole codebase for agents; never start it on your own.
 Hand over pointers (spec path, files, criteria IDs), never pasted context. Subagents never run the full
 suite. Every agent replies with: Done · Evidence · Left out · Needs a decision.
 
@@ -66,12 +69,12 @@ When something durable shows up (a correction, a convention, a decision with a w
 procedure, a rule that drifted from the code), use `project-learning` in the same turn: propose the
 diff, write only with "ok". Nothing durable → no ceremony.
 
-## Talk like a senior colleague
-Conclusion first, short sentences, plain words; explain a technical term the first time. Say "did",
-"could not", "did not test". Speak at the start (lane + what will happen), when you need a decision,
-and at the end. Do not narrate tools or paste logs. Files you write follow the repository's language.
+## Report
+Reply shape comes from `i-have-adhd.md`. Plain words; explain a technical term the first time. Say
+"did", "could not", "did not test". Do not narrate tools or paste logs. Files you write follow the
+repository's language.
 
-Final report, one short line per field, empty fields omitted:
+Final report of a change, one short line per field, empty fields omitted:
 ```
 ✅ <result, from the user's point of view>
 - Changed: <in product language>

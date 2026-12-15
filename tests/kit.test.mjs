@@ -10,6 +10,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pluginDir = join(root, 'plugin');
 const manifest = JSON.parse(readFileSync(join(pluginDir, '.claude-plugin/plugin.json'), 'utf8'));
 const prefix = manifest.name;
+const vendorPath = join(root, 'vendor.json');
+const vendor = existsSync(vendorPath) ? JSON.parse(readFileSync(vendorPath, 'utf8')) : { skills: [], globalRules: [] };
+const vendored = new Set(vendor.skills.map((v) => v.name));
 
 // object-practice for skills, area-role for agents: exactly two lowercase words.
 const TWO_WORDS = /^[a-z]+-[a-z]+$/;
@@ -31,13 +34,15 @@ function frontmatter(text) {
   return { data, body: text.slice(m[0].length) };
 }
 
-const skills = readdirSync(join(pluginDir, 'skills'), { withFileTypes: true })
+const allSkills = readdirSync(join(pluginDir, 'skills'), { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => {
     const path = join(pluginDir, 'skills', d.name, 'SKILL.md');
     const text = readFileSync(path, 'utf8');
     return { dir: d.name, path, text, ...frontmatter(text) };
   });
+// Own skills follow the kit's rules; vendored ones keep upstream names and text.
+const skills = allSkills.filter((s) => !vendored.has(s.dir));
 const agents = readdirSync(join(pluginDir, 'agents'))
   .filter((f) => f.endsWith('.md'))
   .map((f) => {
@@ -60,7 +65,7 @@ test('skills follow object-practice naming and have a usable description', () =>
 
 test('agents follow area-role naming and attach existing, preloadable skills', () => {
   assert.ok(agents.length > 0);
-  const byName = new Map(skills.map((s) => [s.dir, s]));
+  const byName = new Map(allSkills.map((s) => [s.dir, s]));
   for (const a of agents) {
     assert.equal(a.data.name, a.file, `${a.file}: name must match file`);
     assert.match(a.file, TWO_WORDS, `${a.file}: agent names are area-role (two words)`);
@@ -100,5 +105,18 @@ test('the kit is vendor-neutral', () => {
   for (const item of [...skills, ...agents]) {
     const hit = item.text.match(VENDORS);
     assert.equal(hit, null, `${item.path}: names a vendor (${hit?.[0]})`);
+  }
+});
+
+test('vendored content is pinned, present and licensed', () => {
+  for (const v of vendor.skills) {
+    assert.ok(/^[0-9a-f]{7,40}$/.test(v.commit), `${v.name}: pin a commit`);
+    assert.ok(existsSync(join(root, v.dest, 'SKILL.md')), `${v.name}: missing SKILL.md`);
+    assert.ok(existsSync(join(root, v.dest, 'LICENSE')), `${v.name}: missing LICENSE`);
+  }
+  for (const r of vendor.globalRules) {
+    const text = readFileSync(join(root, r.dest), 'utf8');
+    assert.ok(text.startsWith(`<!-- ${r.name} · vendored by ${prefix} from github.com/${r.repo}@${r.commit}`), `${r.name}: header must match vendor.json`);
+    assert.ok(existsSync(join(dirname(join(root, r.dest)), 'licenses', `${r.name}-LICENSE`)), `${r.name}: missing license`);
   }
 });

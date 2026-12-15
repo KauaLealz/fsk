@@ -1,13 +1,24 @@
 # Notice
 
-fsk is original work. Its principles were shaped by these public sources; no files from them are
-copied or bundled.
+The kit's own skills, agents and rules are original work under the MIT license (`LICENSE`).
 
-- fullstack-skills-kit (KauaLealz): project knowledge base, project learning, surgical testing,
-  proof ladder, the cost ladder for navigation.
-- Andrej Karpathy's coding guidelines and the karpathy-ponytail skills: think before coding, surgical
-  changes, simplicity first.
-- Ponytail and I Have ADHD: do less, action first, no preamble.
-- Matt Pocock's skills: grill-style interviews, ask once, diagnose before fixing.
-- untangle-codebase: navigate by structure, not by reading everything.
-- Impeccable: deliberate, consistent interface design over generic output.
+## Shipped upstream content
+
+These files are copied from their upstream repositories at the commits pinned in `vendor.json`, under
+their own licenses. Text is unchanged, except a header comment and a one-line fsk note added at the top
+of each global rule, and frontmatter removed so the file works as a rule.
+
+| Content | Upstream | License | License file |
+|---|---|---|---|
+| `plugin/skills/project-setup/assets/global/karpathy-guidelines.md` | github.com/forrestchang/andrej-karpathy-skills | MIT | `assets/global/licenses/karpathy-guidelines-LICENSE` |
+| `plugin/skills/project-setup/assets/global/ponytail.md` | github.com/DietrichGebert/ponytail | MIT, © 2026 DietrichGebert | `assets/global/licenses/ponytail-LICENSE` |
+| `plugin/skills/project-setup/assets/global/i-have-adhd.md` | github.com/ayghri/i-have-adhd | MIT, © 2026 Ayoub Ghriss | `assets/global/licenses/i-have-adhd-LICENSE` |
+| `plugin/skills/impeccable/` | github.com/pbakaus/impeccable (Paul Bakaus) | Apache-2.0 | `plugin/skills/impeccable/LICENSE`, `NOTICE.md` |
+| `plugin/skills/untangle-codebase/` | github.com/caldoai/skills | MIT, © 2026 Maze | `plugin/skills/untangle-codebase/LICENSE` |
+
+Impeccable is shipped without its plugin hooks and agents; nothing inside the skill folder was modified.
+
+## Ideas
+
+Principles of the kit's own skills were shaped by fullstack-skills-kit (KauaLealz) and Matt Pocock's
+skills (grill-style interviews, diagnose before fixing). No files from them are copied.

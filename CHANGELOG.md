@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 · 2026-12-15
+
+- Agents: `software-engineer` (frontend + backend + database) replaces the backend, frontend and
+  database engineers; `devops-engineer` replaces the infra engineer; `product-designer` replaces the UI
+  designer and works through Impeccable.
+- Global rules: Karpathy guidelines, Ponytail and I-Have-ADHD ship with the kit and are installed in
+  `~/.claude/rules/` by `/fsk:project-setup`, so they apply to every session and every subagent.
+  `fsk-core` no longer repeats what they own.
+- Upstream skills: `impeccable` (design) and `untangle-codebase` (owner-started refactor), pinned in
+  `vendor.json` with their licenses.
+- Removed `interface-design` (Impeccable owns design).
+
 ## 0.2.0 · 2026-12-15
 
 Rebuilt from scratch on the fullstack-skills-kit lineage. Breaking.

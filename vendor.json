@@ -1,0 +1,12 @@
+{
+  "note": "Upstream content shipped inside fsk. Names stay as upstream so they are recognizable and easy to update. Update: copy the files from the pinned repo at a new commit, bump the commit here, run the tests.",
+  "skills": [
+    { "name": "impeccable", "repo": "pbakaus/impeccable", "path": "plugin/skills/impeccable", "commit": "0e59f0d", "license": "Apache-2.0", "dest": "plugin/skills/impeccable" },
+    { "name": "untangle-codebase", "repo": "caldoai/skills", "path": "skills/untangle-codebase", "commit": "d5b68da", "license": "MIT", "dest": "plugin/skills/untangle-codebase" }
+  ],
+  "globalRules": [
+    { "name": "karpathy-guidelines", "repo": "forrestchang/andrej-karpathy-skills", "path": "skills/karpathy-guidelines/SKILL.md", "commit": "2c60614", "license": "MIT", "dest": "plugin/skills/project-setup/assets/global/karpathy-guidelines.md" },
+    { "name": "ponytail", "repo": "DietrichGebert/ponytail", "path": "skills/ponytail/SKILL.md", "commit": "c018488", "license": "MIT", "dest": "plugin/skills/project-setup/assets/global/ponytail.md" },
+    { "name": "i-have-adhd", "repo": "ayghri/i-have-adhd", "path": "skills/i-have-adhd/SKILL.md", "commit": "658a9d0", "license": "MIT", "dest": "plugin/skills/project-setup/assets/global/i-have-adhd.md" }
+  ]
+}

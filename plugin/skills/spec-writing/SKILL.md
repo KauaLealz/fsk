@@ -37,7 +37,7 @@ Template: `references/spec.md`. Interview mechanics: `references/interview.md`.
 | Type | Adjust |
 |---|---|
 | Feature | Full template; slices are vertical and provable alone |
-| UI / UX | Each visual request becomes a verifiable criterion (states, responsive, contrast); `interface-design` |
+| UI / UX | Each visual request becomes a verifiable criterion (states, responsive, contrast); undecided look or flow → `fsk:product-designer` shapes it before the build |
 | Data / migration | Expand → migrate → contract, rollback and deploy order declared; `schema-evolution` |
 | Refactor | Criterion "identical behavior" made measurable; caller inventory |
 | Mass change | Exact inventory (search → files + count), script not hands, sample first |

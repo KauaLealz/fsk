@@ -16,7 +16,7 @@ what is missing.
 ## Build
 | Slice | Files : where | Approach | Why | Copy from | Agent | State |
 |---|---|---|---|---|---|---|
-| 1 | `src/…:lines` | <how> | <why> | `example:lines` | <main|backend-engineer|…> | pending |
+| 1 | `src/…:lines` | <how> | <why> | `example:lines` | <main|software-engineer|product-designer|devops-engineer> | pending |
 - **Order:** <1 → 2; 3 in parallel> · **Interfaces:** <signatures when defined>
 - **Do not touch:** <looks related, is out of scope> · **Run:** AGENTS.md → Commands
 
