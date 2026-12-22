@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.6.0 · 2026-12-15
+U4r09p9B8NgDu2JrixqSqad7nG96qBpk8gc0XcWCbvLnVaH1#x-K4xjyGd_WEzmKfYjCR420zy8vynTkJ30T4FKkGlv8
 
 Fixes from a paper simulation of real projects (team repos, production data, older kits).
 
