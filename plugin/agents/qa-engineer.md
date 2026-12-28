@@ -7,7 +7,6 @@ skills:
 disallowedTools: Agent, Edit
 model: inherit
 effort: medium
-maxTurns: 50
 color: yellow
 ---
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1 · 2026-12-28
+
+- **Agents:** no turn limit. `maxTurns` is gone from all six agents, so long slices (a whole cleanup, a
+  baseline, a design pass) finish in one run instead of stopping half-way and needing a resume.
+
 ## 0.7.0 · 2026-12-28
 
 Coverage for work the kit did not guide: loops, observability, security, model quality and performance.

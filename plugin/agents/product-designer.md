@@ -6,7 +6,6 @@ skills:
   - humanizer
 disallowedTools: Agent
 model: inherit
-maxTurns: 80
 color: pink
 ---
 
