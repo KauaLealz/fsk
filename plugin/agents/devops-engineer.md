@@ -6,7 +6,6 @@ skills:
   - fsk:context-economy
 disallowedTools: Agent
 model: inherit
-maxTurns: 50
 color: orange
 ---
 

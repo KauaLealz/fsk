@@ -1,4 +1,4 @@
-<!-- fsk-core v0.7.0 · installed by /fsk:global-setup · edit through the kit, not here -->
+<!-- fsk-core v0.7.1 · installed by /fsk:global-setup · edit through the kit, not here -->
 # fsk core: how to work in any project
 
 Always on, in every session and every subagent. The fsk skills and agents assume these rules and never

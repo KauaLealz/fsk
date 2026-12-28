@@ -6,7 +6,6 @@ skills:
 tools: Read, Grep, Glob, Bash, Skill
 model: inherit
 effort: high
-maxTurns: 30
 color: purple
 ---
 

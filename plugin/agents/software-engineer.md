@@ -6,7 +6,6 @@ skills:
   - fsk:test-strategy
 disallowedTools: Agent
 model: inherit
-maxTurns: 80
 color: blue
 ---
 

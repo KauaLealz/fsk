@@ -6,7 +6,6 @@ skills:
 tools: Read, Grep, Glob, Bash, Skill
 model: sonnet
 effort: low
-maxTurns: 25
 color: green
 ---
 
