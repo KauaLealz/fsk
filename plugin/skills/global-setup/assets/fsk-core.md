@@ -1,4 +1,4 @@
-<!-- fsk-core v0.6.0 · installed by /fsk:global-setup · edit through the kit, not here -->
+<!-- fsk-core v0.7.0 · installed by /fsk:global-setup · edit through the kit, not here -->
 # fsk core: how to work in any project
 
 Always on, in every session and every subagent. The fsk skills and agents assume these rules and never
@@ -28,6 +28,12 @@ Risk is judged by what the diff touches, not by the product it sits in: copy or 
 still Direct. Money, auth, tenant, personal data, a contract, a migration, a permission or shared config
 → Spec, even for one line. Unsure between Direct and Small → Small (a question or a short plan), never
 the full spec. Work that grows changes lane at the next boundary, never silently.
+Work aimed at a target instead of a fixed task list ("keep improving until", "until it passes", "watch
+X", "every N minutes", recurring maintenance) runs as a loop with `loop-engineering`: goal, scorecard
+and stop rule before the first turn. A security audit or threat model uses `security-audit`; making a
+system observable, setting alerts or investigating production uses `system-observability`. Changing a
+prompt, model or tool configuration of a feature that calls a model is never Direct: the eval suite runs
+(`test-strategy`).
 
 ## Plan before writing; the spec is the oracle
 - Outside the Direct lane, nothing is written before the plan exists and the owner said "ok": the short

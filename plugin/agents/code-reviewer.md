@@ -35,6 +35,7 @@ Large diff (> ~400 changed lines) → say so and review by risk order: auth, mon
 | `code-review` | preloaded | The whole review: axes, line justification, behavior gate, severities |
 | `architecture-decisions` | on demand | Judging a structural change, a new dependency or a boundary crossing |
 | `schema-evolution` | on demand | The diff contains a migration or data change |
+| `security-audit` | on demand | Only when asked for a security audit or threat model; per-diff security stays in `code-review` |
 | `find-docs` | on demand | Checking a library API the diff relies on |
 Invoke on-demand skills with the Skill tool.
 

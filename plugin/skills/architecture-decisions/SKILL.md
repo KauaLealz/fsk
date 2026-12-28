@@ -23,7 +23,8 @@ reverse when wrong. Boring and explicit beats clever and implicit.
    only for idempotent operations, idempotency keys on anything that charges or sends, graceful
    degradation, no unbounded queues or loops.
 6. **Observable by default.** Structured logs with a correlation ID, errors with context, the few
-   metrics that tell whether the feature works (rate, errors, duration). Instrument while writing.
+   metrics that tell whether the feature works (rate, errors, duration). Instrument while writing;
+   `system-observability` holds the full protocol (traces, objectives, alerts, runbooks).
 7. **Secure by default.** Validate at the trust boundary, authorize on the server for every action,
    least privilege, secrets only from the environment, personal data minimized and never logged.
 8. **Data outlives code.** Schema and contract changes are backward compatible and reversible

@@ -1,6 +1,6 @@
 ---
 name: release-safety
-description: Makes builds, environments and deploys safe and reversible - reproducible builds, config and secrets from the environment, health checks, rollback ready, observable releases. Use when touching CI, containers, environment variables, hosting or deploy config, scheduled jobs, domains, or when preparing or watching a release. Provider-agnostic.
+description: Makes builds, environments and deploys safe and reversible - reproducible builds, config and secrets from the environment, health checks, rollback ready, observable releases, budgets as CI gates, dependency hygiene. Use when touching CI, containers, environment variables, hosting or deploy config, scheduled jobs, domains, or when preparing or watching a release. Provider-agnostic.
 user-invocable: false
 effort: medium
 ---
@@ -30,7 +30,21 @@ be undone in minutes.
 ## Checklist for CI and builds
 Pinned versions for runtimes and actions · cached dependencies · the fast checks first · no secrets in
 logs · the full suite runs here so local runs can stay targeted · a failing main branch is fixed before
-anything else ships.
+anything else ships · the branch that deploys is the branch CI guards (a deploy that skips CI is a
+release on a red pipeline).
+
+## Budgets as gates
+Speed and weight regress silently unless CI holds a number. Measure the baseline first, then set a
+budget a little better than today and tighten it as the product improves: page load and layout shift on
+the key screens, JavaScript shipped on first load, p95 latency of the critical endpoints, the slowest
+queries' plans, image and container sizes, cost per unit of work where it is metered (model tokens per
+conversation, compute per job). A change that breaks a budget fails the build or carries the owner's
+written exception.
+
+## Dependency hygiene
+Pinned versions and lockfiles committed · a scheduled check for known vulnerabilities in dependencies,
+images and CI actions · updates in small regular batches with the full suite, not one large jump a year
+· unused dependencies removed · new ones only with "ok" (`architecture-decisions`).
 
 ## Gates
 Needs "ok": deploying, changing production config or secrets, scaling or deleting resources, DNS and

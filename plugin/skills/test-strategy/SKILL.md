@@ -1,6 +1,6 @@
 ---
 name: test-strategy
-description: Decides whether to write a test, at which level, and when to run what. End-to-end first, integration when e2e cannot isolate, unit only when neither can observe what must be proven, with the reason written in the file. Use when writing, planning, reviewing or running tests, closing a change, orchestrating subagents, inheriting a fragile suite, or when someone proposes "coverage".
+description: Decides whether to write a test, at which level, and when to run what. End-to-end first, integration when e2e cannot isolate, unit only when neither can observe what must be proven, with the reason written in the file. Use when writing, planning, reviewing or running tests, closing a change, orchestrating subagents, inheriting a fragile suite, or when someone proposes "coverage". Also when changing a prompt, model, tool or retrieval of a feature that calls a model.
 user-invocable: false
 effort: medium
 ---
@@ -53,12 +53,20 @@ cheap).
 - **Phases and subagents:** each runs only its scope and reports command + output; subagents never run
   the global suite; whoever integrates runs it once. Say this explicitly when delegating.
 
-## Behavior that is not deterministic (LLM agents, generated text, ranking)
-One run proves nothing. Define the criterion as a property or a rubric ("cites a source", "never
-refuses a valid request", "stays inside the tenant"), run the scenario N times (3 for smoke, 10+ for a
-risky change), report pass rate per criterion, and treat any tenant, permission or safety failure as a
-fail whatever the rate. Keep the rounds' inputs and outputs as evidence. A durable test asserts the
-property, never the exact wording.
+## Behavior that is not deterministic (LLM features, generated text, ranking)
+One run proves nothing. Define the criterion as a property or a rubric ("cites a source", "calls the required
+tool before acting", "never refuses a valid request", "stays inside the tenant"), run the
+scenario N times (3 for smoke, 10+ for a risky change), report pass rate per criterion, and treat any
+tenant, permission or safety failure as a fail whatever the rate. Keep the rounds' inputs and outputs as
+evidence. A durable test asserts the property, never the exact wording. A feature that depends on a
+model gets an eval suite that gates prompt, model and tool changes: `references/llm-evals.md`.
+
+## Regression net
+Once a product has users, the critical journeys are protected end to end on every merge: seeded data,
+external services stubbed at the edge, screenshots compared per screen and width, accessibility checked,
+flaky tests quarantined with an owner instead of retried forever. Build it with
+`references/regression-net.md`. Load and performance tests run when a change can move them (a new query,
+a hot path, a dependency): measure against the budgets in `release-safety`, never guess.
 
 ## Repo without tests
 On the first non-trivial change, the infrastructure is part of the work: a runner behind one command
