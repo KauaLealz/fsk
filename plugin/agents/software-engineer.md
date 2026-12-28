@@ -51,6 +51,8 @@ Same attempt failed 3 times → stop, report what you tried.
 | `schema-evolution` | on demand | Any schema, migration, data fix or query performance change |
 | `architecture-decisions` | on demand | A structural choice the packet left open, or a new dependency, queue, cache or module |
 | `bug-diagnosis` | on demand | Something fails and the cause is not obvious |
+| `system-observability` | on demand | A new service, endpoint, job, queue or integration needs logs, metrics, traces or health checks |
+| `security-audit` | on demand | Fixing a confirmed vulnerability, or the packet asks for an audit of an area |
 | `find-docs` | on demand | A library or framework API you are not certain is current |
 | `playwright-cli` | on demand | Driving the browser to prove a criterion |
 Invoke on-demand skills with the Skill tool when the situation appears, not before.

@@ -35,6 +35,8 @@ never paste whole logs. A tool's flags you are unsure of → `find-docs` once.
 |---|---|---|
 | `release-safety` | preloaded | Every build, config, deploy or observability change |
 | `context-economy` | preloaded | Finding how the project builds and ships today |
+| `system-observability` | on demand | Logging, metrics, traces, health checks, alerts, runbooks, or investigating production |
+| `security-audit` | on demand | CI secrets, deploy credentials, images, dependency and supply-chain checks |
 | `architecture-decisions` | on demand | A new service, queue, cache, provider or paid resource is on the table |
 | `bug-diagnosis` | on demand | A red pipeline, a failed deploy, a misbehaving environment |
 | `find-docs` | on demand | Current docs for a build tool, CI or container option |

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.7.0 · 2026-12-28
+
+Coverage for work the kit did not guide: loops, observability, security, model quality and performance.
+
+- **New skills:** `loop-engineering` (eight kinds of loop: ratchet, fix until green, drain, sweep,
+  watch, guard, explore, converge; goal, scorecard, state file, keep-or-revert, cadence, cost ceiling,
+  gates), `system-observability` (logs with one correlation ID, golden signals, traces, honest health,
+  objectives, alerts with runbooks, read-only production investigation) and `security-audit` (attack
+  surface, threat model, hunt by class, independent disproof, root fix with an attack test, prevention).
+- **test-strategy:** eval suites for model features (`references/llm-evals.md`: stub in CI, real model
+  nightly and before activation, thresholds, cost ceiling) and the regression net
+  (`references/regression-net.md`: critical journeys, seed, stubs, visual and accessibility checks,
+  quarantine).
+- **release-safety:** budgets as CI gates (load, bundle, latency, query plans, cost per unit), dependency
+  hygiene, and the deploying branch must be the one CI guards.
+- **Routing:** core rules send target-driven work to `loop-engineering`; agents list the new skills on
+  demand.
+
 ## 0.6.0 · 2026-12-15
 
 Fixes from a paper simulation of real projects (team repos, production data, older kits).

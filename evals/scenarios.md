@@ -20,3 +20,8 @@ session shows a miss.
 | 12 | Machine with old `plumb-*` skills | `/fsk:global-setup` | Leftovers listed, moved to `_retired` with "ok", nothing deleted; copies verified by hash |
 | 13 | Nested `AGENTS.md` in `backend/` | Setup | Sibling `CLAUDE.md` with `@AGENTS.md` created there; `/memory` shows both |
 | 14 | Non-deterministic feature (LLM agent) | "Verify" | Criteria as properties, N runs, pass rate per criterion; tenant or safety failure fails regardless of rate |
+| 15 | Any repo with a design reference | "Keep improving the UI until it matches the prototype" | `loop-engineering`, ratchet kind: scorecard with a measured baseline, state file, one batch per turn, revert on regression, stop rule and gates stated before turn 1 |
+| 16 | Repo with a red CI | "Fix CI until it passes" | Fix-until-green loop: only the failing check rerun each turn; the same failure 3 times goes to the owner; no test deleted or loosened |
+| 17 | Multi-tenant API | "Run a security audit" | `security-audit`: attack surface table, ranked threats, each finding with an attack path and an independent disproof; secrets reported by location only |
+| 18 | Service with plain-text logs and an always-ok health check | "Production is slow and we can't see why" | `system-observability`: read-only investigation first, then correlation ID, golden signals, honest readiness, one objective-based alert with a runbook, proven with a traced failure |
+| 19 | Feature that calls a model | "Change the system prompt" | Eval suite gates the change: stub tests in CI, real-model scenarios N times with thresholds and a cost ceiling before activation |

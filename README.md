@@ -102,11 +102,11 @@ preloaded; the rest load on demand.
 | Agent | Does | Preloaded | On demand |
 |---|---|---|---|
 | `code-explorer` | Read-only answers with `file:line`; zoom-out maps (runs on Sonnet, low effort) | context-economy | find-docs |
-| `software-engineer` | Frontend, backend and database | context-economy · test-strategy | schema-evolution · architecture-decisions · bug-diagnosis · find-docs · playwright-cli |
+| `software-engineer` | Frontend, backend and database | context-economy · test-strategy | schema-evolution · architecture-decisions · bug-diagnosis · system-observability · security-audit · find-docs · playwright-cli |
 | `product-designer` | UI, UX, visual design, design system, UI copy | impeccable · humanizer | context-economy · playwright-cli |
-| `devops-engineer` | CI, containers, environments, deploy, observability | release-safety · context-economy | architecture-decisions · bug-diagnosis · find-docs |
+| `devops-engineer` | CI, containers, environments, deploy, observability | release-safety · context-economy | system-observability · security-audit · architecture-decisions · bug-diagnosis · find-docs |
 | `qa-engineer` | Blind verification against the criteria | change-verification · playwright-cli | test-strategy · bug-diagnosis |
-| `code-reviewer` | Read-only review against spec and rules | code-review | architecture-decisions · schema-evolution · find-docs |
+| `code-reviewer` | Read-only review against spec and rules | code-review | architecture-decisions · schema-evolution · security-audit · find-docs |
 
 The main session keeps `spec-writing`, `spec-execution`, `project-bootstrap`, `work-orchestration`, `change-delivery`, `project-learning`,
 `knowledge-consolidation`, `global-setup`, `project-setup`, `prune-tests`, `untangle-codebase`, and the
@@ -128,13 +128,16 @@ skills keep their original names so you recognize them and can update them.
 | `project-bootstrap` | A new product from zero: product, stack decision, first slice deployed |
 | `work-orchestration` | Before launching subagents: inline, one, or parallel waves in worktrees, by available memory (a script measures it) |
 | `knowledge-consolidation` | After structural deliveries, every ~10 tasks, or when the base grows |
-| `test-strategy` | Writing, planning or running tests |
+| `test-strategy` | Writing, planning or running tests; eval suites for model features; the regression net |
 | `change-verification` | Closing any change: browser > API > integration |
 | `code-review` | Before your review and before delivery |
 | `bug-diagnosis` | Something broke |
 | `architecture-decisions` | A structural choice, a new dependency or module |
 | `schema-evolution` | Schema, data or query changes |
-| `release-safety` | Build, CI, environments, deploy |
+| `release-safety` | Build, CI, environments, deploy, budgets as gates, dependency hygiene |
+| `system-observability` | Logs, metrics, traces, health checks, objectives, alerts, runbooks, read-only production investigation |
+| `security-audit` | Attack surface, threat model, hunt by class, independent disproof, root fix with an attack test |
+| `loop-engineering` | Work aimed at a target: ratchet, fix until green, drain, sweep, watch, guard, explore, converge |
 | `change-delivery` | Commits, branch, PR, in the team's format |
 | `impeccable` (upstream) | Design: shape, critique, audit, polish, typeset, layout, animate, design system |
 | `prune-tests` (upstream) | Health pass step 1, or when you ask: deletes tests that guard no behavior |
