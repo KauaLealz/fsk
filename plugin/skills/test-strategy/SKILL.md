@@ -47,7 +47,8 @@ cheap).
   `AGENTS.md` (e.g. `-Dtest=Class`, `--tests`, `vitest related`, `pytest path::test`, `-run TestName`,
   one Playwright spec).
 - **Full suite: once, at the end,** before calling it done. If CI runs everything on push, say so
-  instead of repeating it locally.
+  instead of repeating it locally. With parallel branches, "the end" is the integration batch: merge
+  the ready branches first, then one full run for all of them. Subagents never run it.
 - **Never rerun a check on unchanged code.** A second run needs a reason: the code changed, or the
   check was flaky and you are measuring it.
 - **Phases and subagents:** each runs only its scope and reports command + output; subagents never run

@@ -40,7 +40,9 @@ ratchet whose turns are drains).
    `work-orchestration` decides from the machine's free resources. Work in a branch or worktree. Verify
    in the channel closest to the user (`change-verification`) and add the test that would have caught
    the problem, so the gain cannot silently go back. Risky or large turns get an independent review
-   (`code-review`).
+   (`code-review`). A turn runs only the checks of what it touched; the full suite, the whole browser
+   suite and the journey suite run once per integration batch (several turns merged together), never
+   per turn and never inside a subagent.
 5. **Ratchet.** Compare with the previous scorecard. Better and nothing worse: keep and commit. Worse
    anywhere, or a check went red: revert, write down why, and never retry the same idea unchanged.
 6. **Cadence.** Work loops start the next turn right away. Watch loops wait as long as the watched state
