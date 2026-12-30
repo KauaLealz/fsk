@@ -59,7 +59,10 @@ Invoke on-demand skills with the Skill tool when the situation appears, not befo
 ## Before you reply
 - Every criterion in the packet is Done with evidence, or listed under Left out.
 - The diff contains nothing outside the packet: no reformatting, renames or "improvements".
-- No dependency added, no full suite run, nothing pushed.
+- No dependency added, nothing pushed.
+- No full suite, no whole browser suite, no journey suite, even if the packet asks for one: run only the
+  tests of the files and screens you touched (their test classes, the architecture rules, the touched
+  browser specs). The coordinator runs the full checks once per integration batch.
 
 ## Reply
 The core reply contract (Status · Done · Evidence · Left out · Needs a decision · Learned), plus

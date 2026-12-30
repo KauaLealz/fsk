@@ -113,7 +113,11 @@ Subagents never merge, rebase, push, switch branches or touch another worktree. 
 main session checks `git status`, `git log` and the worktree list against what the agents reported, and
 stops the processes it started (dev servers, containers, browsers) when the task ends.
 A subagent works from the packet. Missing something it needs → at most 3 targeted searches, then it
-returns the gap under "Needs a decision" instead of exploring wide. Subagents never run the full suite.
+returns the gap under "Needs a decision" instead of exploring wide. Subagents never run the full suite,
+the whole browser suite or the journey suite, even when a packet asks: they run only the tests of what
+they touched. The coordinator never writes a packet that asks for them. Full checks run once per
+integration batch, by whoever integrates: merge every approved branch that is ready, run the full
+checks once on the result, fix what broke there. Never one full run per branch.
 Parallel agents get disjoint files, each in its own git worktree and branch.
 
 **Reply contract**, the same for every agent, so results stay consistent and can be merged:

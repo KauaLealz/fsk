@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.2 · 2026-12-30
+
+- **Full checks once per integration batch.** Subagents never run the full suite, the whole browser
+  suite or the journey suite, even when a packet asks; they run only the tests of what they touched.
+  Coordinators never ask for those runs in a packet. Whoever integrates merges every ready branch and
+  runs the full checks once on the result. Changed: `fsk-core.md`, `software-engineer`,
+  `work-orchestration`, `loop-engineering`, `test-strategy`.
+
 ## 0.7.1 · 2026-12-28
 
 - **Agents:** no turn limit. `maxTurns` is gone from all six agents, so long slices (a whole cleanup, a

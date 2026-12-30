@@ -43,7 +43,11 @@ slower than two.
 
 ## Brakes
 Never launch a subagent for what one search or one edit solves. Never parallelize tasks that touch the
-same file, the same migration or the same working tree. Never run two full suites or two browsers at the same time. Resources
+same file, the same migration or the same working tree. Never run two full suites or two browsers at the same time.
+Packets never ask for the full suite, the whole browser suite or the journey suite: each agent proves only
+what it touched. Full checks run once per integration batch: merge every approved branch that is ready,
+run the full checks once, fix what broke in that batch. Never one full run per branch or per fix round;
+queued full runs waiting on a shared lock are the sign the batch rule was broken. Resources
 unknown (command failed) → sequential.
 
 ## Output · Done when
